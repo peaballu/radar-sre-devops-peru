@@ -294,7 +294,7 @@
   }
 
   function toggleDetail(id) {
-    if (!jobs.some((job) => job.id === id)) return;
+    if (!allJobs.some((job) => job.id === id)) return;
     const opening = !state.open.has(id);
     if (opening) state.open.add(id); else state.open.delete(id);
     const jobEl = view.querySelector('.job[data-id="' + id + '"]');
@@ -303,7 +303,7 @@
     if (detail) detail.hidden = !opening;
     jobEl.querySelectorAll('[data-action="toggle"]').forEach((btn) => {
       btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
-      const job = jobs.find((item) => item.id === id);
+      const job = allJobs.find((item) => item.id === id);
       if (btn.classList.contains('chip-more') && job) btn.textContent = opening ? 'Menos' : '+' + (job.stack.length - previewCountOf(job));
     });
   }
