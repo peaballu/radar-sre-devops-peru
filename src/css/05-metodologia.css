@@ -1,0 +1,53 @@
+/* Radar de guardia · Metodología y límites */
+
+.meta-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.meta-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.meta-section { padding: 19px 22px 20px; }
+.meta-section .panel-head { margin-bottom: 0; }
+.meta-section .panel-sub { max-width: 78ch; margin-top: 4px; }
+
+.funnel { display: grid; margin-top: 14px; list-style: none; }
+.funnel-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 12px 0 11px; border-top: 1px solid var(--rule); }
+.funnel-count { color: var(--text); font-size: 22px; line-height: 26px; font-weight: 400; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.funnel-step:last-child .funnel-count { color: var(--accent-strong); }
+.funnel-body { min-width: 0; padding-top: 1px; }
+.funnel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.funnel-name { color: var(--text); font-size: 13px; line-height: 19px; font-weight: 500; }
+.funnel-pct { flex: none; color: var(--faint); font-size: 11.5px; line-height: 17px; font-variant-numeric: tabular-nums; }
+.funnel-track { height: 5px; margin-top: 7px; overflow: hidden; border-radius: 3px; background: var(--rule); }
+.funnel-track span { display: block; height: 100%; border-radius: inherit; background: #bfd3d8; }
+.funnel-step:last-child .funnel-track span { background: var(--accent); }
+.funnel-note { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 17px; text-wrap: pretty; }
+
+.table-scroll { margin-top: 12px; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 18px; }
+.data-table th { padding: 0 14px 8px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 12px; font-weight: 500; text-align: left; white-space: nowrap; }
+.data-table td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule); color: var(--text-soft); vertical-align: top; }
+.data-table tr:last-child td { border-bottom: 0; padding-bottom: 1px; }
+.data-table th:last-child, .data-table td:last-child { padding-right: 0; }
+.data-table td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
+.data-table th.num, .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .code-id { white-space: nowrap; }
+.section-note { margin-top: 11px; color: var(--muted); font-size: 12px; line-height: 18px; text-wrap: pretty; }
+
+.rules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 12px; }
+.rule { padding: 12px 0 13px; border-top: 1px solid var(--rule); }
+.rule-wide { grid-column: 1 / -1; }
+.rule h3 { color: var(--text); font-size: 13px; line-height: 19px; font-weight: 600; }
+.rule p { margin-top: 3px; color: var(--muted); font-size: 12.5px; line-height: 19px; text-wrap: pretty; }
+.rule code, .limit-list code { font-family: var(--font-code); font-size: 11.5px; color: var(--text-soft); }
+
+.limit-list { margin-top: 10px; list-style: none; }
+.limit-list li { position: relative; padding: 10px 0 10px 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12.5px; line-height: 19.5px; text-wrap: pretty; }
+.limit-list li::before { content: ""; position: absolute; left: 1px; top: 17px; width: 5px; height: 5px; border-radius: 50%; background: #9cb0b7; }
+.limit-list strong { color: var(--text); font-weight: 500; }
+
+.meta-aside { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 10px; padding: 17px 18px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.meta-aside h2 { color: var(--text); font-size: 14px; line-height: 20px; font-weight: 600; }
+.meta-aside p { color: var(--muted); font-size: 12px; line-height: 18px; text-wrap: pretty; }
+.aside-downloads { display: grid; gap: 8px; margin-top: 4px; }
+.meta-dl { display: grid; gap: 9px; margin-top: 6px; padding-top: 13px; border-top: 1px solid var(--rule); }
+.meta-dl .fact { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; }
+.meta-dl dt { font-size: 11.5px; line-height: 17px; }
+.meta-dl dd { font-size: 12px; line-height: 17px; overflow-wrap: anywhere; }
+.aside-note { color: var(--faint); font-size: 11.5px; line-height: 17px; }

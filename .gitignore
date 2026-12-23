@@ -1,0 +1,6 @@
+# Dependencias locales de herramientas (no forman parte del sitio)
+node_modules/
+.taste-skill/
+*.log
+.DS_Store
+Thumbs.db

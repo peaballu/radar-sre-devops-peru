@@ -1,0 +1,227 @@
+/* Radar de guardia · adaptación a tamaños de pantalla */
+
+@media (max-width: 1400px) {
+  .topbar-left { display: none; }
+}
+
+/* ---------- filas de vacantes en modo compacto ---------- */
+@media (max-width: 1340px) {
+  .job-head { display: none; }
+  .job-row {
+    grid-template-columns: 96px 126px minmax(0, 1fr) 88px auto;
+    grid-template-areas:
+      "main main main main act"
+      "mod sal stack date act";
+    column-gap: 12px;
+    row-gap: 8px;
+    align-items: start;
+    padding: 13px 0 14px;
+  }
+  .job-main { grid-area: main; }
+  .job-actions { grid-area: act; align-self: start; padding-top: 0; }
+  .job-modality { grid-area: mod; }
+  .job-salary { grid-area: sal; }
+  .job-stack { grid-area: stack; }
+  .job-date { grid-area: date; }
+  .job-cell { padding-top: 0; }
+  .cell-label { display: block; margin-bottom: 2px; color: var(--faint); font-size: 11px; line-height: 15px; white-space: nowrap; }
+  .job-salary .salary-value { display: block; }
+}
+
+/* ---------- barra lateral como panel deslizante ---------- */
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--topbar-height) minmax(0, 1fr);
+    grid-template-areas: "top" "main";
+  }
+  .topbar { gap: 2px; padding: 0 8px; }
+  .topbar-left, .topbar-right, .global-search { display: none; }
+  .mobile-menu-btn, .mobile-search-btn { display: inline-grid; width: 40px; height: 40px; }
+  .mobile-brand {
+    display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0;
+    padding: 0 4px; border-radius: 8px;
+    color: var(--text); font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em;
+    text-decoration: none; white-space: nowrap;
+  }
+  .mobile-mark { flex: none; width: 25px; height: 25px; color: var(--accent); }
+  .mobile-mark svg { width: 100%; height: 100%; }
+  .mobile-search-btn { margin-left: auto; }
+
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0;
+    z-index: 90;
+    width: min(320px, calc(100vw - 44px));
+    height: 100dvh;
+    padding: 14px 14px 16px;
+    border-right: 1px solid var(--border);
+    border-radius: 0 16px 16px 0;
+    background: var(--frame);
+    visibility: hidden;
+    transform: translateX(-102%);
+    /* Al abrir, visibility debe ser visible de inmediato para que el foco de la trampa funcione;
+       al cerrar se retrasa hasta que termina el deslizamiento. */
+    transition: transform 240ms var(--ease-out), visibility 0s linear 240ms;
+    overscroll-behavior: contain;
+  }
+  body.nav-open .sidebar { visibility: visible; transform: translateX(0); transition: transform 240ms var(--ease-out), visibility 0s linear 0s; }
+  .nav-close { display: inline-grid; width: 40px; height: 40px; }
+  .sidebar .brand-row { margin-bottom: 14px; padding: 0 2px; }
+  .drawer-search { display: block; margin-bottom: 14px; }
+  .drawer-search-field { position: relative; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 6px 0 10px; border: 1px solid #d3e0e4; border-radius: 8px; background: var(--surface); }
+  .drawer-search-field:focus-within { border-color: var(--accent); }
+  .drawer-search input { flex: 1 1 auto; min-width: 0; height: 38px; padding: 0; border: 0; outline: 0; background: transparent; font-size: 14px; line-height: 38px; }
+  .drawer-search .search-clear { width: 28px; height: 28px; }
+  .drawer-search .search-clear svg { width: 15px; height: 15px; }
+  .nav-item { height: 42px; padding: 0 11px; font-size: 14px; }
+  .nav-group-label { padding: 0 11px; font-size: 12px; }
+  .side-download { min-height: 40px; }
+
+  .sheet { margin: 0 8px 8px; min-height: calc(100svh - var(--topbar-height) - 8px); border-radius: var(--radius-sheet); }
+  .view-root { padding: 22px 22px 24px; }
+}
+
+/* ---------- mapas y metodología en una columna ---------- */
+@media (max-width: 940px) {
+  .stack-panel { grid-template-columns: minmax(0, 1fr); }
+  .stack-readings { border-top: 1px solid var(--rule); border-left: 0; }
+  .readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; flex: none; }
+  .reading { flex: none; padding: 12px 0 13px; }
+  .reading + .reading { border-top: 0; }
+  .reading:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .readings-foot { margin-top: 2px; }
+
+  .meta-layout { grid-template-columns: minmax(0, 1fr); }
+  .meta-aside { position: static; }
+}
+
+/* ---------- tableta estrecha y teléfono grande ---------- */
+@media (max-width: 760px) {
+  .sheet { margin: 0; border: 0; border-radius: 0; min-height: calc(100svh - var(--topbar-height)); }
+  .view-root { padding: 18px 16px 24px; }
+
+  .page-head { column-gap: 12px; margin-bottom: 16px; }
+  .page-head h1 { padding-top: 3px; font-size: 21px; line-height: 27px; }
+  .page-sub { font-size: 12.5px; line-height: 19px; }
+  .page-actions { gap: 6px; }
+
+  .tabs { flex-wrap: wrap; column-gap: 18px; overflow-x: visible; }
+
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 0; padding: 4px 0 17px; }
+  .kpi { padding: 0 14px; }
+  .kpi:nth-child(odd) { padding-left: 0; }
+  .kpi:nth-child(even) { border-left: 1px solid var(--rule); }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi-value { font-size: 26px; line-height: 32px; }
+
+  .toolbar { padding-top: 13px; }
+  .field-modality, .field-tech, .field-sort { width: auto; }
+
+  .job-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "main main"
+      "mod sal"
+      "stack stack"
+      "date act";
+    column-gap: 12px;
+    row-gap: 12px;
+    padding: 16px 0 17px;
+  }
+  .job-main { grid-area: main; }
+  .job-modality { grid-area: mod; }
+  .job-salary { grid-area: sal; }
+  .job-stack { grid-area: stack; }
+  .job-date { grid-area: date; justify-self: start; }
+  .job-actions { grid-area: act; align-self: end; justify-self: end; }
+  .job-link { min-height: 36px; padding: 0 11px; }
+  .job-detail { margin-bottom: 14px; padding: 16px 14px; }
+  .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .fact { grid-template-columns: 96px minmax(0, 1fr); }
+  .detail-source { align-items: flex-start; }
+
+  .pulse-top, .analysis-grid { grid-template-columns: minmax(0, 1fr); }
+  .pulse-top { gap: 16px; margin-bottom: 16px; }
+  .analysis-grid { gap: 16px; }
+  .stack-chart-col { padding: 17px 16px 16px 17px; }
+  .stack-readings { padding: 17px 17px 16px; }
+  .stack-groups-panel { margin-top: 16px; padding: 17px 17px 15px; }
+  .groups-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .meta-main { gap: 16px; }
+  .meta-layout { gap: 16px; }
+}
+
+/* ---------- teléfono ---------- */
+@media (max-width: 560px) {
+  .page-actions .btn { min-width: 44px; min-height: 44px; }
+  .btn-icon-mobile { width: 44px; padding: 0; }
+  .btn-icon-mobile .btn-label { display: none; }
+  .btn-export .btn-label-wide { display: none; }
+  .btn-export .btn-label-short { display: inline; }
+  .detail-linkedin { display: none; }
+
+  .tabs { column-gap: 19px; }
+  .tab { height: 42px; }
+  .toolbar { display: block; padding: 12px 0 6px; }
+  .toolbar-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "modality sort" "tech tech" "clear clear";
+    gap: 10px;
+    align-items: end;
+  }
+  .field-modality { grid-area: modality; }
+  .field-tech { grid-area: tech; }
+  .field-sort { grid-area: sort; }
+  .toolbar select { height: 40px; }
+  #clear-filters { grid-area: clear; justify-self: start; min-height: 36px; padding: 0 4px; }
+  .result-count { display: block; margin: 8px 0 0; padding: 0; line-height: 18px; text-align: left; }
+
+  .job-title-wrap { font-size: 15px; line-height: 20px; }
+  .job-title-btn .chev { margin-top: 2px; }
+  .job-detail { padding: 15px 13px; border-radius: 8px; }
+  .detail-facts .fact { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
+  .detail-source { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .detail-caveat { padding: 10px 11px; }
+  .alt-list { padding: 0 8px; }
+  .empty { padding: 44px 8px 54px; }
+  .list-foot { margin-top: 14px; }
+
+  .lead-finding { margin-bottom: 18px; }
+  .finding-lead { font-size: 22px; line-height: 28px; }
+  .finding-sub { margin-top: 8px; font-size: 12.5px; line-height: 19px; }
+  .panel { padding: 16px 14px 15px; border-radius: 9px; }
+  .panel h2 { font-size: 15.5px; line-height: 21px; }
+  .panel-head { flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; }
+  .panel-meta { padding-top: 0; }
+  .pulse-top { gap: 14px; }
+  .analysis-grid { gap: 14px; }
+  .chart-days { min-height: 218px; }
+  .signal { padding: 10px 0 11px; }
+  .pulse-read { margin-top: 13px; padding: 12px 12px; }
+  .analysis-grid .panel-foot { margin-top: 12px; }
+
+  .stack-readings { padding: 16px 14px 15px; }
+  .readings { display: flex; flex-direction: column; }
+  .reading { flex: none; padding: 13px 0 14px; }
+  .reading + .reading { border-top: 1px solid var(--rule); }
+  .stack-chart-col { padding: 16px 12px 16px 14px; }
+  .stack-groups-panel { padding: 16px 14px 8px; }
+  .groups-grid { grid-template-columns: minmax(0, 1fr); margin-top: 13px; }
+  .tag-group { padding: 14px 0 16px; }
+  .tag-filter { min-height: 34px; padding: 0 10px; font-size: 12.5px; }
+
+  .meta-section { padding: 16px 14px 17px; }
+  .funnel { margin-top: 11px; }
+  .funnel-step { grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; }
+  .funnel-count { font-size: 20px; line-height: 25px; }
+  .funnel-top { align-items: flex-start; gap: 8px; }
+  .rules-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rule-wide { grid-column: auto; }
+  .meta-aside { padding: 16px 15px 17px; }
+}
+
+@media (max-width: 380px) {
+  .page-head h1 { font-size: 20px; line-height: 26px; }
+  .mobile-brand { gap: 6px; padding: 0 2px; font-size: 14.5px; }
+}

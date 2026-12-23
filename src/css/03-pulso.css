@@ -1,0 +1,63 @@
+/* Radar de guardia · Pulso semanal */
+
+.lead-finding { max-width: 940px; margin: 4px 0 22px; }
+.finding-lead {
+  margin: 0;
+  font-size: clamp(22px, 2.35vw, 31px);
+  line-height: 1.22;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.finding-lead strong { font-weight: 600; color: var(--accent-strong); }
+.finding-sub { max-width: 76ch; margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 20px; text-wrap: pretty; }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin-bottom: 12px; }
+.panel h2 { font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.panel-sub { margin-top: 3px; color: var(--muted); font-size: 12.5px; line-height: 18px; text-wrap: pretty; }
+.panel-meta { flex: none; padding-top: 2px; color: var(--faint); font-size: 12px; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chart { position: relative; width: 100%; min-width: 0; }
+.chart-days { min-height: 232px; }
+.chart-barlist { min-height: 40px; }
+.panel-foot { margin-top: auto; padding-top: 13px; color: var(--faint); font-size: 12px; line-height: 18px; text-wrap: pretty; }
+.panel-foot strong { color: var(--muted); font-weight: 500; }
+
+.pulse-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(300px, 0.88fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+.pulse-top .panel-timeline .chart { margin: 2px 0 4px; }
+
+.signal-list { display: flex; flex-direction: column; }
+.signal { padding: 11px 0 12px; }
+.signal:first-child { padding-top: 1px; }
+.signal:last-child { padding-bottom: 1px; }
+.signal + .signal { border-top: 1px solid var(--rule); }
+.signal h3 { display: flex; align-items: baseline; gap: 8px; color: var(--text); font-size: 13px; line-height: 19px; font-weight: 600; }
+.signal h3::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); transform: translateY(-1px); }
+.signal p { margin-top: 2px; color: var(--muted); font-size: 12.5px; line-height: 18.5px; text-wrap: pretty; }
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.analysis-grid .panel { padding-bottom: 18px; }
+.analysis-grid .chart-barlist { margin-top: 2px; }
+.pulse-read { margin-top: 16px; padding: 13px 14px; border-radius: 8px; background: var(--surface-soft); color: var(--text-soft); font-size: 12.5px; line-height: 19px; text-wrap: pretty; }
+.pulse-read strong { display: block; margin-bottom: 2px; color: var(--text); font-weight: 600; }
+.analysis-grid .panel-foot { margin-top: 14px; padding-top: 0; }
