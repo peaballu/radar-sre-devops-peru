@@ -5,7 +5,10 @@
   const DATA = window.RADAR_DATA;
   if (!DATA || !Array.isArray(DATA.jobs)) return;
   const meta = DATA.meta;
-  const jobs = DATA.jobs;
+  const allJobs = DATA.jobs;
+  // «jobs» es el corte de Perú: base de Pulso, Mapa de stack y Metodología.
+  const jobs = allJobs.filter((j) => j.scope !== 'latam');
+  const latamJobs = allJobs.filter((j) => j.scope === 'latam');
   const tagGroups = DATA.tagGroups;
   const total = jobs.length;
   const companyTotal = new Set(jobs.map((j) => j.company)).size;
@@ -31,7 +34,7 @@
 
   const ROUTES = ['vacantes', 'pulso', 'stack', 'metodologia'];
   const ROUTE_TITLES = {
-    vacantes: 'Vacantes SRE y DevOps en LinkedIn Perú',
+    vacantes: 'Vacantes SRE y DevOps · Perú y remoto LATAM',
     pulso: 'Pulso semanal',
     stack: 'Mapa de stack',
     metodologia: 'Metodología y límites del corte'
@@ -41,6 +44,7 @@
     route: 'vacantes',
     query: '',
     category: 'Todas',
+    scope: 'todas',
     modality: 'todas',
     tech: 'todas',
     sort: 'recent',
@@ -94,6 +98,11 @@
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
   const topTags = tagsByCount.slice(0, 12);
   const allTagsAlpha = Array.from(tagCounts.keys()).sort((a, b) => a.localeCompare(b, 'es'));
+  const tagCountsAll = new Map();
+  for (const job of allJobs) {
+    for (const tag of job.stack) tagCountsAll.set(tag, (tagCountsAll.get(tag) || 0) + 1);
+  }
+  const allTagsAll = Array.from(tagCountsAll.keys()).sort((a, b) => a.localeCompare(b, 'es'));
   const tagsSixPlus = tagsByCount.filter((entry) => entry[1] >= 6).length;
 
   // ---------- serie continua de fechas para Pulso y Metodología ----------
@@ -164,17 +173,21 @@
     if (!tokens.length) return true;
     const haystack = normalize([
       job.title, job.company, job.location, job.category, job.modality,
-      job.summary, job.experience, job.contract, job.sourceTitle, job.stack.join(' ')
+      job.summary, job.experience, job.contract, job.sourceTitle, job.stack.join(' '),
+      job.scope === 'latam' ? 'extranjero remoto latam latinoamerica ' + (job.latam ? job.latam.evidence : '') : 'peru'
     ].join(' '));
     return tokens.every((token) => haystack.includes(token));
   }
+  const isLatam = (job) => job.scope === 'latam';
   function viewData() {
     const tokens = queryTokens();
-    const base = jobs.filter((job) =>
+    const pre = allJobs.filter((job) =>
       matchesQuery(job, tokens) &&
       (state.modality === 'todas' || job.modality === state.modality) &&
       (state.tech === 'todas' || job.stack.includes(state.tech))
     );
+    const scopeCounts = { todas: pre.length, peru: pre.filter((j) => !isLatam(j)).length, latam: pre.filter(isLatam).length };
+    const base = state.scope === 'todas' ? pre : pre.filter((j) => (state.scope === 'latam') === isLatam(j));
     const counts = {};
     for (const cat of meta.categoryOrder) {
       counts[cat] = cat === 'Todas' ? base.length : base.filter((job) => job.category === cat).length;
@@ -186,7 +199,7 @@
       if (state.sort === 'company') return a.company.localeCompare(b.company, 'es') || b.postedDate.localeCompare(a.postedDate);
       return b.postedDate.localeCompare(a.postedDate) || a.hoursAgo - b.hoursAgo;
     });
-    return { base, counts, rows };
+    return { base, counts, rows, scopeCounts };
   }
 
   function announce(message) {

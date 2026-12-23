@@ -8,7 +8,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { QUERIES, TAG_GROUPS, JOBS } = require('./src/dataset.js');
+const { QUERIES, TAG_GROUPS, JOBS, LATAM_JOBS, LATAM_REVIEW } = require('./src/dataset.js');
 
 const readDir = (dir, ext) => fs.readdirSync(path.join(ROOT, dir))
   .filter((name) => name.endsWith(ext))
@@ -23,6 +23,7 @@ const write = (p, data) => fs.writeFileSync(path.join(ROOT, p), data, 'utf8');
 const assert = (cond, message) => { if (!cond) throw new Error('Build detenido: ' + message); };
 
 const source = readJson('src/source-meta.json');
+const latamSource = readJson('src/source-latam.json');
 const chartsPath = process.env.RADAR_CHARTS_PATH
   || path.join(ROOT, 'vendor', 'charts.js');
 const charts = fs.readFileSync(chartsPath, 'utf8');
@@ -135,6 +136,7 @@ const jobs = JOBS.map((job) => {
   });
   return {
     ...job,
+    scope: 'peru',
     sourceTitle: raw.title,
     url: raw.url,
     postedDate: raw.postedDate,
@@ -149,6 +151,91 @@ const jobs = JOBS.map((job) => {
     alternates: altList
   };
 });
+
+// ---------- corte «Extranjero · remoto LATAM» ----------
+const latamLevels = new Set(['explicit', 'anywhere']);
+const directLinkedIn = /^https:\/\/[a-z]{2,3}\.linkedin\.com\/jobs\/view\//;
+assert(new Set(LATAM_JOBS.map((j) => j.id)).size === LATAM_JOBS.length, 'hay IDs LATAM repetidos.');
+const latamSeen = new Set();
+for (const job of LATAM_JOBS) {
+  const raw = latamSource.postings[job.id];
+  assert(raw, `falta el aviso LATAM ${job.id} en source-latam.json.`);
+  assert(job.scope === 'latam', `alcance inesperado en ${job.id}.`);
+  assert(job.modality === 'Remoto', `una vacante LATAM debe ser remota: ${job.id}.`);
+  assert(job.latam && latamLevels.has(job.latam.level) && job.latam.evidence, `falta la evidencia de elegibilidad en ${job.id}.`);
+  assert(categoryOrder.includes(job.category), `categoría no prevista en ${job.id}.`);
+  assert(Array.isArray(job.requirements) && job.requirements.length > 0, `faltan requisitos en ${job.id}.`);
+  assert(job.summary && job.salaryNote && job.modalityDetail, `faltan notas editoriales en ${job.id}.`);
+  assert(new Set(job.stack).size === job.stack.length, `stack duplicado en ${job.id}.`);
+  for (const tag of job.stack) assert(groupTags.includes(tag), `etiqueta sin grupo en ${job.id}: ${tag}.`);
+  assert(directLinkedIn.test(raw.url), `URL no directa en ${job.id}.`);
+  assert(!source.postings[job.id], `${job.id} ya está en el corte de Perú.`);
+  latamSeen.add(job.id);
+  for (const alt of job.alternates || []) {
+    const altRaw = latamSource.postings[alt.id];
+    assert(altRaw && directLinkedIn.test(altRaw.url), `aviso alterno LATAM inválido: ${alt.id}.`);
+    latamSeen.add(alt.id);
+  }
+}
+assert(latamSeen.size === Object.keys(latamSource.postings).length, 'source-latam.json contiene avisos sin asignar.');
+assert(latamSeen.size === latamSource.totals.relevantPostings, 'el total de avisos relevantes LATAM no coincide.');
+
+const latamJobs = LATAM_JOBS.map((job) => {
+  const raw = latamSource.postings[job.id];
+  const published = String(raw.salary || '').trim();
+  const altList = (job.alternates || []).map((alt) => {
+    const altRaw = latamSource.postings[alt.id];
+    const firstPlace = alt.location ? String(alt.location).split(',')[0].trim() : '';
+    return {
+      ...alt,
+      url: altRaw.url,
+      postedDate: altRaw.postedDate,
+      postedAgoEs: timeAgoEs(altRaw.postedTimeAgo),
+      sourceTitle: altRaw.title,
+      linkLabel: firstPlace ? `Ver publicación para ${firstPlace}` : 'Ver aviso variante en LinkedIn'
+    };
+  });
+  return {
+    ...job,
+    sourceTitle: raw.title,
+    url: raw.url,
+    postedDate: raw.postedDate,
+    postedDateLabel: formatDate(raw.postedDate),
+    postedDateShort: formatShort(raw.postedDate),
+    postedTimeAgo: raw.postedTimeAgo,
+    postedAgoEs: timeAgoEs(raw.postedTimeAgo),
+    hoursAgo: parseAgo(raw.postedTimeAgo),
+    salaryPublished: Boolean(job.salaryPublished || published),
+    salary: job.salaryOverride || published || 'No especificado',
+    sourceLocation: raw.location,
+    alternates: altList
+  };
+});
+const latamCompanies = new Set(latamJobs.map((j) => j.company));
+const latamLocal = zonedParts(new Date(latamSource.fetchedAt), -5);
+const latamFunnel = {
+  results: latamSource.totals.rows,
+  unique: latamSource.totals.uniqueIds,
+  reviewed: latamSource.totals.reviewed,
+  relevantPostings: latamSeen.size,
+  roles: latamJobs.length,
+  companies: latamCompanies.size,
+  groupedPostings: latamSeen.size - latamJobs.length,
+  explicit: latamJobs.filter((j) => j.latam.level === 'explicit').length,
+  anywhere: latamJobs.filter((j) => j.latam.level === 'anywhere').length,
+  salaryPublished: latamJobs.filter((j) => j.salaryPublished).length
+};
+const latamMeta = {
+  source: 'LinkedIn (búsquedas en Latinoamérica y mundial)',
+  snapshot: {
+    fetchedAt: latamSource.fetchedAt,
+    localFull: `${latamLocal.day} ${latamLocal.month} ${latamLocal.year} · ${latamLocal.time} PET`,
+    localShort: `${latamLocal.day} ${latamLocal.month} · ${latamLocal.time} PET`
+  },
+  funnel: latamFunnel,
+  queries: latamSource.queries,
+  excludedReasons: LATAM_REVIEW.excludedReasons
+};
 
 const uniqueTags = [...new Set(jobs.flatMap((j) => j.stack))];
 const tagAssignments = jobs.reduce((n, j) => n + j.stack.length, 0);
@@ -188,27 +275,29 @@ const payload = {
       emptyApplyUrlRows: source.totals.emptyApplyUrl
     },
     queries: queriesMeta,
-    categoryOrder
+    categoryOrder,
+    latam: latamMeta
   },
   tagGroups: TAG_GROUPS,
-  jobs
+  jobs: [...jobs, ...latamJobs]
 };
 
 assert(payload.meta.funnel.roles === 22 && payload.meta.funnel.companies === 16, 'totales de la curaduría inesperados.');
-assert(payload.meta.funnel.uniqueTags === groupTags.length, 'hay etiquetas del grupo que no aparecen en las vacantes.');
+const allUsedTags = new Set([...jobs, ...latamJobs].flatMap((j) => j.stack));
+assert(allUsedTags.size === groupTags.length, 'hay etiquetas del grupo que no aparecen en las vacantes.');
 
 // ---------- exportes ----------
-const sortedRecent = [...jobs].sort((a, b) => b.postedDate.localeCompare(a.postedDate) || a.hoursAgo - b.hoursAgo);
+const sortedRecent = [...jobs, ...latamJobs].sort((a, b) => b.postedDate.localeCompare(a.postedDate) || a.hoursAgo - b.hoursAgo);
 const CSV_COLUMNS = [
-  'puesto', 'empresa', 'ubicacion', 'modalidad', 'categoria', 'sueldo', 'stack',
+  'alcance', 'puesto', 'empresa', 'ubicacion', 'modalidad', 'categoria', 'sueldo', 'stack',
   'publicado', 'publicado_relativo', 'enlace', 'id', 'experiencia', 'contrato',
-  'resumen', 'nota_sueldo', 'nota_agrupacion', 'salvedad'
+  'resumen', 'nota_sueldo', 'nota_agrupacion', 'salvedad', 'evidencia_latam'
 ];
 const csvCell = (value) => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
 const csvRow = (job) => [
-  job.title, job.company, job.location, job.modality, job.category, job.salary, job.stack.join('; '),
+  job.scope === 'latam' ? 'Extranjero · remoto LATAM' : 'Perú', job.title, job.company, job.location, job.modality, job.category, job.salary, job.stack.join('; '),
   job.postedDate, job.postedAgoEs, job.url, job.id, job.experience, job.contract,
-  job.summary, job.salaryNote, job.groupNote || '', job.caveat || ''
+  job.summary, job.salaryNote, job.groupNote || '', job.caveat || (job.latam ? job.latam.caveat : '') || '', job.latam ? job.latam.evidence : ''
 ].map(csvCell).join(',');
 const csv = '\uFEFF' + [CSV_COLUMNS.map(csvCell).join(','), ...sortedRecent.map(csvRow)].join('\r\n') + '\r\n';
 write('radar-sre-devops-peru.csv', csv);

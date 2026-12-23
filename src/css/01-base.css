@@ -48,6 +48,68 @@
   --gap: 24px;
   --control-height: 34px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-wash: rgba(255, 255, 255, 0.55);
+  --foot-bg: rgba(255, 255, 255, 0.62);
+  --search-bg: #f8fbfc;
+  --search-border: #d3e0e4;
+  --scrim: rgba(19, 20, 22, 0.42);
+  --dot-muted: #93a5ab;
+  --dot-soft: #9bb0b7;
+  --funnel-fill: #bfd3d8;
+  --dot-limit: #9cb0b7;
+  --mark-fill: #ffffff;
+  --mark-sweep: #cfe6eb;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --frame: #0e181c;
+  --frame-deep: #17252b;
+  --surface: #131f24;
+  --surface-soft: #172429;
+  --raised: #1a2a30;
+  --active: #243840;
+  --border: #25373e;
+  --rule: #1e2e34;
+  --control: #3d535b;
+  --control-soft: #2d4249;
+  --text: #e7eff1;
+  --text-soft: #c6d5da;
+  --muted: #9eb1b7;
+  --faint: #8fa4ab;
+  --accent: #4fb9cd;
+  --accent-strong: #86d3e1;
+  --accent-wash: #15303a;
+  --accent-wash-deep: #1d4350;
+  --primary: #d8edf2;
+  --primary-hover: #ffffff;
+  --primary-ink: #0b1a1f;
+  --positive: #4fc58b;
+  --negative: #ff8083;
+  --warning: #f0b873;
+  --warning-bg: #2a2211;
+  --warning-border: #6b5424;
+  --chart-1: #4fb9cd;
+  --chart-2: #6ea6ea;
+  --chart-3: #e3a63d;
+  --chart-muted: #3b525a;
+  --chart-span: 0.14;
+  --grid: #22343b;
+  --axis-ink: #9bb0b6;
+  --ink: #e7eff1;
+  --bar-fill: #1d3d46;
+  --hover-wash: rgba(255, 255, 255, 0.06);
+  --foot-bg: rgba(255, 255, 255, 0.04);
+  --search-bg: #172429;
+  --search-border: #33484f;
+  --scrim: rgba(0, 0, 0, 0.62);
+  --dot-muted: #6f858c;
+  --dot-soft: #6f858c;
+  --funnel-fill: #3a5a64;
+  --dot-limit: #6f858c;
+  --mark-fill: #131f24;
+  --mark-sweep: #1d4350;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -139,11 +201,11 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
   transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 .nav-item svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--faint); }
-.nav-item:hover { background: rgba(255, 255, 255, 0.55); color: var(--text); }
+.nav-item:hover { background: var(--hover-wash); color: var(--text); }
 .nav-item[aria-current="page"] { background: var(--active); color: var(--text); font-weight: 600; }
 .nav-item[aria-current="page"] svg { color: var(--accent); }
 
-.sidebar-foot { margin-top: auto; padding: 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.62); }
+.sidebar-foot { margin-top: auto; padding: 14px; border-radius: 10px; background: var(--foot-bg); }
 .cut-label { display: flex; align-items: center; gap: 7px; font-size: 11.5px; line-height: 16px; font-weight: 500; color: var(--muted); }
 .cut-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .cut-value { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; font-size: 28px; line-height: 34px; font-weight: 400; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -189,8 +251,8 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
   height: 32px;
   display: flex; align-items: center; gap: 6px;
   padding: 0 7px 0 10px;
-  background: #f8fbfc;
-  border: 1px solid #d3e0e4;
+  background: var(--search-bg);
+  border: 1px solid var(--search-border);
   border-radius: 8px;
   transform: translate(-50%, -50%);
   transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
@@ -217,7 +279,7 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
 }
 .view-root { max-width: 1480px; margin: 0 auto; padding: var(--pad); }
 
-.scrim { position: fixed; inset: 0; z-index: 85; background: rgba(19, 20, 22, 0.42); }
+.scrim { position: fixed; inset: 0; z-index: 85; background: var(--scrim); }
 
 /* ---------- botones, campos y controles compartidos ---------- */
 .btn {
@@ -265,3 +327,13 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; bo
 
 .font-num { font-variant-numeric: tabular-nums; }
 .tag-mono { font-family: var(--font-code); }
+
+/* ---------- alternar tema ---------- */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+.topbar-right .theme-toggle { margin-left: 6px; margin-right: -6px; }
+.mobile-theme-btn { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

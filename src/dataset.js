@@ -11,12 +11,12 @@ const QUERIES = [
 
 const TAG_GROUPS = [
   { name: "Nube", tags: ["AWS", "Azure", "Google Cloud", "Cloud"] },
-  { name: "Contenedores y sistemas", tags: ["Kubernetes", "OpenShift", "Docker", "EKS", "AKS", "Linux", "Windows Server"] },
+  { name: "Contenedores y sistemas", tags: ["Kubernetes", "OpenShift", "Docker", "EKS", "AKS", "Linux", "Windows Server", "Cilium"] },
   { name: "Infraestructura como código", tags: ["Terraform", "Bicep", "ARM templates", "CloudFormation", "AWS CDK", "Pulumi", "Ansible", "Salt", "Helm", "Kustomize", "IaC"] },
-  { name: "Entrega y operación", tags: ["CI/CD", "Azure DevOps", "GitHub Actions", "GitLab CI", "Jenkins", "FluxCD", "Git", "GitHub", "Jira", "ServiceNow", "APIOps"] },
-  { name: "Observabilidad y fiabilidad", tags: ["Prometheus", "Grafana", "Datadog", "OpenTelemetry", "Dynatrace", "Splunk", "New Relic", "Azure Monitor", "Application Insights", "Log Analytics (KQL)", "CloudWatch", "Loki", "SLO/SLI"] },
-  { name: "Lenguajes y scripting", tags: ["Python", "Bash", "PowerShell", "TypeScript", "SQL"] },
-  { name: "Datos, ML e IA", tags: ["PostgreSQL", "SQL Server", "MongoDB Atlas", "Databricks", "Apache Spark", "MLflow", "Kubeflow", "DBT", "FastAPI", "SageMaker", "Vertex AI", "Azure ML", "MLOps", "AIOps", "Cursor", "Claude Code", "Copilot"] },
+  { name: "Entrega y operación", tags: ["CI/CD", "Azure DevOps", "GitHub Actions", "GitLab CI", "Jenkins", "FluxCD", "Git", "GitHub", "Jira", "ServiceNow", "APIOps", "Argo CD"] },
+  { name: "Observabilidad y fiabilidad", tags: ["Prometheus", "Grafana", "Datadog", "OpenTelemetry", "Dynatrace", "Splunk", "New Relic", "Azure Monitor", "Application Insights", "Log Analytics (KQL)", "CloudWatch", "Loki", "Tempo", "SLO/SLI"] },
+  { name: "Lenguajes y scripting", tags: ["Python", "Bash", "PowerShell", "TypeScript", "Go", "SQL"] },
+  { name: "Datos, ML e IA", tags: ["PostgreSQL", "MySQL", "Aurora RDS", "BigQuery", "SQL Server", "MongoDB Atlas", "Databricks", "Apache Spark", "MLflow", "Kubeflow", "DBT", "FastAPI", "SageMaker", "Vertex AI", "Azure ML", "MLOps", "AIOps", "Cursor", "Claude Code", "Copilot"] },
   { name: "Seguridad e identidad", tags: ["SAST", "SCA", "DAST", "OWASP", "SonarQube", "Kiuwan", "GitHub Advanced Security", "Entra ID", "IAM"] },
   { name: "Certificaciones", tags: ["AZ-400"] }
 ];
@@ -239,7 +239,7 @@ const JOBS = [
       "CI/CD con Jenkins y pipelines; ticketing con Zendesk o ServiceNow; inglés fluido.",
       "Deseable experiencia en pagos, e-commerce o canales digitales."
     ],
-    stack: ["AWS", "Linux", "Windows Server", "Terraform", "CloudFormation", "Docker", "Kubernetes", "Jenkins", "Bash", "PowerShell", "PostgreSQL", "SQL Server", "ServiceNow"],
+    stack: ["AWS", "Linux", "Windows Server", "Terraform", "CloudFormation", "Docker", "Kubernetes", "Jenkins", "Bash", "PowerShell", "PostgreSQL", "MySQL", "Aurora RDS", "BigQuery", "SQL Server", "ServiceNow"],
     salaryNote: "Sin monto. Menciona «competitive salary» y beneficios: seguro de salud privado, seguro oncológico, seguro de vida y 30 días de vacaciones."
   },
   {
@@ -261,7 +261,7 @@ const JOBS = [
       "El CV debe enviarse en inglés.",
       "Disponibilidad para el esquema híbrido de 3 días en oficina y 2 remotos."
     ],
-    stack: ["AWS", "Linux", "Windows Server", "Terraform", "CloudFormation", "Docker", "Kubernetes", "GitLab CI", "Bash", "PowerShell", "PostgreSQL", "SQL Server", "ServiceNow"],
+    stack: ["AWS", "Linux", "Windows Server", "Terraform", "CloudFormation", "Docker", "Kubernetes", "GitLab CI", "Bash", "PowerShell", "PostgreSQL", "MySQL", "Aurora RDS", "BigQuery", "SQL Server", "ServiceNow"],
     salaryNote: "Sin monto. Menciona «competitive salary» y beneficios: seguro de salud privado, seguro oncológico, seguro de vida y 30 días de vacaciones."
   },
   {
@@ -515,4 +515,267 @@ const JOBS = [
   }
 ];
 
-module.exports = { QUERIES, TAG_GROUPS, JOBS };
+// ---------- Corte «Extranjero · remoto LATAM» ----------
+// Avisos fuera de Perú (o publicados para toda Latinoamérica) cuyo texto indica que se puede trabajar
+// en remoto desde Latinoamérica. Criterio: el aviso lo dice de forma expresa («LatAm», «Latin America»,
+// «100% remote from anywhere») y no limita la postulación a residentes de un solo país distinto de Perú.
+// Se descartaron los avisos remotos solo para residentes de un país (p. ej. «Remote in Brazil»).
+
+const LATAM_JOBS = [
+  {
+    id: "4504497452",
+    scope: "latam",
+    title: "Site Reliability Engineer (AWS y EKS) – Remoto",
+    company: "BairesDev",
+    location: "Remoto · publicado para México",
+    category: "SRE",
+    modality: "Remoto",
+    modalityDetail: "100% remoto, «from anywhere».",
+    experience: "4+ años",
+    contract: "Tiempo completo",
+    contractDetail: "",
+    summary: "Mantiene servicios cloud rápidos y estables: define objetivos de nivel de servicio, opera cargas en Amazon EKS, construye observabilidad, lidera la respuesta a incidentes con postmortems sin culpas y automatiza el trabajo repetitivo con scripting e IaC.",
+    requirements: [
+      "4+ años de experiencia en SRE o DevOps.",
+      "Diseñar y operar infraestructura en AWS, con cargas en producción sobre Amazon EKS.",
+      "Definir SLOs, planificar capacidad y mejorar el rendimiento junto a los equipos de ingeniería.",
+      "Linux, redes, herramientas de monitoreo e infraestructura como código.",
+      "Inglés avanzado."
+    ],
+    stack: ["AWS", "EKS", "Kubernetes", "Linux", "IaC", "SLO/SLI"],
+    salaryNote: "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+    latam: {
+      level: "anywhere",
+      evidence: "«100% remote work (from anywhere)». Compensación en USD o en moneda local a elección.",
+      caveat: ""
+    },
+    groupNote: "BairesDev publicó este puesto dos veces (una con la referencia REF#311192). Se muestra una sola ficha y la otra queda enlazada.",
+    alternates: [
+      { id: "4505495404", location: "Remoto · publicado para México", note: "Mismo puesto, con referencia REF#311192." }
+    ]
+  },
+  {
+    id: "4505498249",
+    scope: "latam",
+    title: "DevOps Engineer Senior – Remoto",
+    company: "BairesDev",
+    location: "Remoto · publicado para Chile",
+    category: "DevOps",
+    modality: "Remoto",
+    modalityDetail: "100% remoto, «from anywhere».",
+    experience: "4+ años",
+    contract: "Tiempo completo",
+    contractDetail: "",
+    summary: "Lidera iniciativas de automatización de infraestructura y entrega continua: diseña pipelines CI/CD, define buenas prácticas, evalúa herramientas nuevas y guía a perfiles junior y semisenior en un entorno ágil.",
+    requirements: [
+      "4+ años de experiencia en DevOps, ingeniería de infraestructura o SRE.",
+      "Dominio de una nube pública (AWS, Azure o GCP).",
+      "Infraestructura como código con Terraform, Ansible o CloudFormation.",
+      "Diseñar y mantener pipelines CI/CD, contenedores, orquestación y monitoreo.",
+      "Inglés avanzado."
+    ],
+    stack: ["AWS", "Azure", "Google Cloud", "Terraform", "Ansible", "CloudFormation", "CI/CD", "Docker", "Kubernetes"],
+    salaryNote: "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+    latam: {
+      level: "anywhere",
+      evidence: "«100% remote work (from anywhere)». Compensación en USD o en moneda local a elección.",
+      caveat: "LinkedIn lo muestra con ubicación Chile; el texto no limita la postulación a residentes chilenos."
+    }
+  },
+  {
+    id: "4479205968",
+    scope: "latam",
+    title: "Platform Engineer (GCP) – Remoto",
+    company: "BairesDev",
+    location: "Remoto · Latinoamérica",
+    category: "DevOps",
+    modality: "Remoto",
+    modalityDetail: "100% remoto, «from anywhere».",
+    experience: "5+ años",
+    contract: "Tiempo completo",
+    contractDetail: "",
+    summary: "Construye la base de plataforma de una práctica de modernización de mainframes con IA: infraestructura en GCP, canalizaciones de datos en BigQuery y apoyo a la confiabilidad de sistemas regenerados en Java, Go o .NET.",
+    requirements: [
+      "5+ años en ingeniería de plataforma con GCP.",
+      "Experiencia apoyando modernización de aplicaciones o re-arquitectura de sistemas heredados.",
+      "Arquitectura de datos en GCP, con BigQuery y pipelines de datos.",
+      "Experiencia en entornos de consultoría o servicios por proyecto.",
+      "Inglés avanzado."
+    ],
+    stack: ["Google Cloud", "BigQuery", "Go"],
+    salaryNote: "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+    latam: {
+      level: "explicit",
+      evidence: "Publicado con ubicación «Latin America» y «100% remote work (from anywhere)».",
+      caveat: ""
+    }
+  },
+  {
+    id: "4504478941",
+    scope: "latam",
+    title: "Senior Platform Engineer – Remoto",
+    company: "BairesDev",
+    location: "Remoto · Latinoamérica",
+    category: "DevOps",
+    modality: "Remoto",
+    modalityDetail: "100% remoto, «from anywhere».",
+    experience: "5+ años",
+    contract: "Tiempo completo",
+    contractDetail: "",
+    summary: "Desarrolla y optimiza sistemas de plataforma para automatizar infraestructura a gran escala: IaC, clústeres Kubernetes, pipelines CI/CD y herramientas que mejoran la productividad de los equipos de desarrollo.",
+    requirements: [
+      "5+ años en desarrollo de software con foco en ingeniería de plataforma.",
+      "Infraestructura como código y automatización de infraestructura.",
+      "Kubernetes: orquestación y gestión de contenedores.",
+      "Diseño de pipelines CI/CD y herramientas para desarrolladores.",
+      "Inglés avanzado."
+    ],
+    stack: ["Kubernetes", "IaC", "CI/CD"],
+    salaryNote: "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+    latam: {
+      level: "explicit",
+      evidence: "Publicado con ubicación «Latin America» y «100% remote work (from anywhere)».",
+      caveat: ""
+    }
+  },
+  {
+    id: "4491711398",
+    scope: "latam",
+    title: "DevOps (equipo I+D) – Trabajo remoto",
+    company: "BairesDev",
+    location: "Remoto · publicado para Paraguay",
+    category: "DevOps",
+    modality: "Remoto",
+    modalityDetail: "100% remoto: «trabaja desde tu casa o donde quieras».",
+    experience: "4+ años",
+    contract: "Tiempo completo",
+    contractDetail: "",
+    summary: "Se suma al equipo de Investigación y Desarrollo de BairesDev para migrar la infraestructura a IaC, completar el modelo CI/CD, montar monitoreo y alertas, apoyar integraciones con terceros y sostener el cumplimiento de seguridad de la información.",
+    requirements: [
+      "4+ años de experiencia como DevOps.",
+      "Experiencia con bases de datos SQL y NoSQL, microservicios y nube.",
+      "Pruebas automatizadas, procesos CI/CD y control de versiones.",
+      "Conocimiento de infraestructura de TI y de diseño de patrones.",
+      "Inglés avanzado."
+    ],
+    stack: ["IaC", "CI/CD", "Git", "SQL"],
+    salaryNote: "Sin monto. El aviso ofrece compensación en USD o en moneda local «muy por encima de la media», sin cifras.",
+    latam: {
+      level: "anywhere",
+      evidence: "«Trabajo 100% remoto: trabaja desde tu casa o donde quieras». Compensación en USD o moneda local.",
+      caveat: "LinkedIn lo muestra con ubicación Paraguay; el texto no limita la postulación a residentes de ese país."
+    }
+  },
+  {
+    id: "4407591740",
+    scope: "latam",
+    title: "Agentic AWS DevOps Engineer – Remoto, Latinoamérica",
+    company: "FullStack",
+    location: "Remoto · Latinoamérica (publicado para Ecuador)",
+    category: "DevOps",
+    modality: "Remoto",
+    modalityDetail: "100% remoto; trabajo por proyecto con clientes de EE. UU.",
+    experience: "5+ años",
+    contract: "Tiempo completo",
+    contractDetail: "Por proyecto, 40 horas semanales.",
+    summary: "Se integra al equipo de un cliente estadounidense para construir y mantener pipelines CI/CD, infraestructura como código y observabilidad en AWS, usando herramientas de IA agéntica (Cursor, Claude Code, Copilot) para acelerar la entrega.",
+    requirements: [
+      "5+ años de experiencia como DevOps y 1 a 3 años con flujos de ingeniería asistidos por IA.",
+      "Servicios AWS (EC2, S3, Lambda, RDS, EKS) y pipelines CI/CD para aplicaciones cloud-native.",
+      "Infraestructura como código con Terraform o CloudFormation; Docker y Kubernetes.",
+      "Monitoreo y observabilidad con CloudWatch, Prometheus y Grafana.",
+      "Inglés avanzado, título universitario de cuatro años y autorización para trabajar en el país del aviso."
+    ],
+    stack: ["AWS", "EKS", "Kubernetes", "Docker", "Terraform", "CloudFormation", "CI/CD", "Python", "Bash", "CloudWatch", "Prometheus", "Grafana", "Cursor", "Claude Code", "Copilot"],
+    salaryNote: "Sin monto. Menciona «competitive pay».",
+    latam: {
+      level: "explicit",
+      evidence: "El título dice «Remote - Latin America» y el aviso es de una red de talento para clientes de EE. UU.",
+      caveat: "Exige estar autorizado para trabajar en el país del aviso y no patrocina visas. Hay una publicación para Perú (Trujillo) entre las enlazadas."
+    },
+    groupNote: "FullStack publicó el mismo rol en Ecuador, Perú (Trujillo) y dos ciudades de Brasil. Se muestra una sola ficha con Ecuador como enlace principal.",
+    alternates: [
+      { id: "4407574884", location: "Trujillo, Perú", note: "Misma oferta; publicación para Perú." },
+      { id: "4407582801", location: "Manaos, Brasil", note: "Misma oferta; publicación para Brasil." },
+      { id: "4407579805", location: "Río de Janeiro, Brasil", note: "Misma oferta; publicación para Brasil." }
+    ]
+  },
+  {
+    id: "4503733514",
+    scope: "latam",
+    title: "Principal Infrastructure Engineer – Latinoamérica",
+    company: "Sezzle LA",
+    location: "Remoto · Latinoamérica",
+    category: "SRE",
+    modality: "Remoto",
+    modalityDetail: "Remoto en Latinoamérica; hay avisos hermanos por país.",
+    experience: "12+ años",
+    contract: "Tiempo completo",
+    contractDetail: "",
+    summary: "Diseña, opera y escala la plataforma de pagos de Sezzle sobre AWS, Kubernetes y Aurora RDS: elimina cuellos de botella de capacidad, define SLOs y presupuestos de error, hace guardia en incidentes graves y construye herramientas de SRE asistidas por IA.",
+    requirements: [
+      "12+ años en infraestructura, plataforma, SRE o desarrollo, con experiencia operando producción a escala.",
+      "AWS en profundidad: cómputo, IAM, multicuenta y redes (VPC, conectividad privada).",
+      "Kubernetes en producción (EKS preferido) y bases de datos relacionales a escala (Aurora RDS con MySQL o Postgres).",
+      "Código y automatización con Go o Python, e IaC con Terraform o equivalente.",
+      "Guardia (on-call), respuesta a incidentes y pruebas de recuperación ante desastres. Título en Ciencias de la Computación."
+    ],
+    stack: ["AWS", "Kubernetes", "EKS", "Aurora RDS", "MySQL", "PostgreSQL", "Go", "Python", "Terraform", "GitLab CI", "Prometheus", "Grafana", "Loki", "Tempo", "SLO/SLI", "Linux"],
+    salaryPublished: true,
+    salaryOverride: "US$ 12.500 – 20.800 al mes",
+    salaryNote: "El campo de sueldo de LinkedIn vino vacío, pero la descripción publica un rango bruto de 12.500 a 20.800 USD al mes según ubicación y experiencia.",
+    latam: {
+      level: "explicit",
+      evidence: "Título «Principal Infrastructure Engineer Latin America», ubicación «Latin America».",
+      caveat: "El aviso no enumera países elegibles; la misma oferta aparece también por país (Argentina, Colombia, Brasil)."
+    },
+    groupNote: "Sezzle LA publicó la misma descripción para toda Latinoamérica y para Argentina, Colombia y Brasil. Se muestra una sola ficha con el aviso regional como enlace principal.",
+    alternates: [
+      { id: "4502059820", location: "Argentina", note: "Misma oferta; publicación para Argentina." },
+      { id: "4502057876", location: "Bogotá, Colombia", note: "Misma oferta; publicación para Colombia." },
+      { id: "4502067545", location: "Brasil", note: "Misma oferta; publicación para Brasil." }
+    ]
+  },
+  {
+    id: "4503054924",
+    scope: "latam",
+    title: "Site Reliability Engineer – LatAm",
+    company: "Sporty Group",
+    location: "Remoto · LatAm (publicado para Brasil)",
+    category: "SRE",
+    modality: "Remoto",
+    modalityDetail: "Empresa «remote first»; horario base 10:00 a 15:00 en tu zona horaria.",
+    experience: "4+ años",
+    contract: "Tiempo completo",
+    contractDetail: "LinkedIn lo clasifica como «Internship», pero el texto pide 4+ años y guardia entre semana.",
+    summary: "Mejora la estabilidad y eficiencia de la plataforma Kubernetes con GitOps, mantiene la observabilidad (métricas, logs, trazas y RUM), asume la guardia entre semana, define SLIs y SLOs y prepara el despliegue a nuevos países.",
+    requirements: [
+      "4+ años en DevOps, SRE o ingeniería de plataforma; debe residir en Latinoamérica.",
+      "AWS y Kubernetes (EKS), con GitOps (Argo CD, Helm) e IaC con Terraform.",
+      "Scripting con Bash, Python o Go.",
+      "Observabilidad con Prometheus, Loki, Tempo, OpenTelemetry y Grafana; definición de SLIs y SLOs.",
+      "Guardia, respuesta a incidentes y postmortems; redes TCP/IP y HTTP; inglés fluido."
+    ],
+    stack: ["AWS", "EKS", "Kubernetes", "Argo CD", "Helm", "Terraform", "Python", "Bash", "Go", "Prometheus", "Grafana", "Loki", "Tempo", "OpenTelemetry", "SLO/SLI", "Cilium"],
+    salaryNote: "Sin monto. Menciona «a competitive salary» más bonos trimestrales por desempeño.",
+    latam: {
+      level: "explicit",
+      evidence: "«Must be based in LatAm with strong English communication skills». El título incluye «LatAm».",
+      caveat: "LinkedIn lo muestra con ubicación Brasil; el texto pide residir en Latinoamérica, sin nombrar países."
+    }
+  }
+];
+
+const LATAM_REVIEW = {
+  // Avisos con texto completo leído para decidir elegibilidad (ver tools/make-latam-source.cjs).
+  excludedReasons: [
+    "Remoto solo para residentes de un país (KnowBe4 y Intelex en Brasil, SII Group en Chile, Kake por país, FullStack Colombia).",
+    "Remoto condicionado a «jurisdicciones aprobadas» sin listarlas (Chainlink Labs).",
+    "Modalidad presencial o híbrida, o puesto que no es de SRE, DevOps o plataforma.",
+    "Coforge Brasil: el mismo puesto ya está en la ficha de Coforge del corte Perú."
+  ]
+};
+
+module.exports = { QUERIES, TAG_GROUPS, JOBS, LATAM_JOBS, LATAM_REVIEW };
+
+

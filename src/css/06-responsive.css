@@ -37,7 +37,7 @@
   }
   .topbar { gap: 2px; padding: 0 8px; }
   .topbar-left, .topbar-right, .global-search { display: none; }
-  .mobile-menu-btn, .mobile-search-btn { display: inline-grid; width: 40px; height: 40px; }
+  .mobile-menu-btn, .mobile-search-btn, .mobile-theme-btn { display: inline-grid; width: 40px; height: 40px; }
   .mobile-brand {
     display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0;
     padding: 0 4px; border-radius: 8px;
@@ -68,7 +68,7 @@
   .nav-close { display: inline-grid; width: 40px; height: 40px; }
   .sidebar .brand-row { margin-bottom: 14px; padding: 0 2px; }
   .drawer-search { display: block; margin-bottom: 14px; }
-  .drawer-search-field { position: relative; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 6px 0 10px; border: 1px solid #d3e0e4; border-radius: 8px; background: var(--surface); }
+  .drawer-search-field { position: relative; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 6px 0 10px; border: 1px solid var(--search-border); border-radius: 8px; background: var(--surface); }
   .drawer-search-field:focus-within { border-color: var(--accent); }
   .drawer-search input { flex: 1 1 auto; min-width: 0; height: 38px; padding: 0; border: 0; outline: 0; background: transparent; font-size: 14px; line-height: 38px; }
   .drawer-search .search-clear { width: 28px; height: 28px; }

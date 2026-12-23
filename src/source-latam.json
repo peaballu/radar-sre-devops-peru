@@ -1,0 +1,258 @@
+{
+  "fetchedAt": "2026-12-23T05:09:16.356Z",
+  "sourceActor": "valig/linkedin-jobs-scraper",
+  "totals": {
+    "rows": 350,
+    "uniqueIds": 262,
+    "reviewed": 42,
+    "relevantPostings": 15
+  },
+  "queries": [
+    {
+      "q": "DevOps",
+      "location": "Latin America",
+      "count": 50,
+      "runId": "7Acrbk2z8UmcMKgPv",
+      "datasetId": "pYw9bK3HsqvCGa7jC"
+    },
+    {
+      "q": "SRE",
+      "location": "Latin America",
+      "count": 50,
+      "runId": "IdFlXG99y5iGKqexM",
+      "datasetId": "l7QTvOZn8h7OVhAEk"
+    },
+    {
+      "q": "Site Reliability Engineer",
+      "location": "Latin America",
+      "count": 50,
+      "runId": "PjjVYJfeAbOjvPFCu",
+      "datasetId": "fPityiSb6bSgdIGdd"
+    },
+    {
+      "q": "DevOps Engineer LATAM remote",
+      "location": "Worldwide",
+      "count": 50,
+      "runId": "wBnIRAcNZ6glqhEgT",
+      "datasetId": "HQybqWgAplWs2h7T1"
+    },
+    {
+      "q": "Site Reliability Engineer LATAM remote",
+      "location": "Worldwide",
+      "count": 50,
+      "runId": "Xzskt8hl4EyAA1zZ1",
+      "datasetId": "gvxlKhigDuECLLzhh"
+    },
+    {
+      "q": "Platform Engineer Latin America",
+      "location": "Worldwide",
+      "count": 50,
+      "runId": "GarMg07iwyhRSyeUU",
+      "datasetId": "cegqTBhFwFD0d5fyl"
+    },
+    {
+      "q": "DevOps",
+      "location": "Worldwide",
+      "count": 50,
+      "runId": "TxgWg4NYcYVEwfvkc",
+      "datasetId": "9IUrZedNKIQijz67U"
+    }
+  ],
+  "postings": {
+    "4504497452": {
+      "id": "4504497452",
+      "title": "Site Reliability Engineer (AWS & EKS) - Remote Work",
+      "company": "BairesDev",
+      "location": "Torreon Metropolitan Area",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "10 hours ago",
+      "salary": "",
+      "url": "https://mx.linkedin.com/jobs/view/site-reliability-engineer-aws-eks-remote-work-at-bairesdev-4504497452",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4505495404": {
+      "id": "4505495404",
+      "title": "Site Reliability Engineer (AWS & EKS) - Remote Work | REF#311192",
+      "company": "BairesDev",
+      "location": "Torreon Metropolitan Area",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "5 hours ago",
+      "salary": "",
+      "url": "https://mx.linkedin.com/jobs/view/site-reliability-engineer-aws-eks-remote-work-ref%23311192-at-bairesdev-4505495404",
+      "experienceLevel": "Entry level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4505498249": {
+      "id": "4505498249",
+      "title": "DevOps Engineer (Senior) - Remote Work | REF#305681",
+      "company": "BairesDev",
+      "location": "Santiago Metropolitan Region, Chile",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "5 hours ago",
+      "salary": "",
+      "url": "https://cl.linkedin.com/jobs/view/devops-engineer-senior-remote-work-ref%23305681-at-bairesdev-4505498249",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4479205968": {
+      "id": "4479205968",
+      "title": "Platform Engineer (GCP) - Remote Work | REF#305810",
+      "company": "BairesDev",
+      "location": "Latin America",
+      "postedDate": "2026-12-23",
+      "postedTimeAgo": "5 hours ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/platform-engineer-gcp-remote-work-ref%23305810-at-bairesdev-4479205968",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4504478941": {
+      "id": "4504478941",
+      "title": "Senior Platform Engineer - Remote Work",
+      "company": "BairesDev",
+      "location": "Latin America",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "10 hours ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/senior-platform-engineer-remote-work-at-bairesdev-4504478941",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4491711398": {
+      "id": "4491711398",
+      "title": "DevOps / I+D - Trabajo Remoto | REF#309722",
+      "company": "BairesDev",
+      "location": "Paraguay",
+      "postedDate": "2026-12-23",
+      "postedTimeAgo": "6 days ago",
+      "salary": "",
+      "url": "https://py.linkedin.com/jobs/view/devops-i%2Bd-trabajo-remoto-ref%23309722-at-bairesdev-4491711398",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4407591740": {
+      "id": "4407591740",
+      "title": "Agentic AWS DevOps Engineer - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Machala, El Oro, Ecuador",
+      "postedDate": "2026-12-21",
+      "postedTimeAgo": "1 day ago",
+      "salary": "",
+      "url": "https://ec.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407591740",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4407574884": {
+      "id": "4407574884",
+      "title": "Agentic AWS DevOps Engineer - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Trujillo, La Libertad, Peru",
+      "postedDate": "2026-12-18",
+      "postedTimeAgo": "4 days ago",
+      "salary": "",
+      "url": "https://pe.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407574884",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4407582801": {
+      "id": "4407582801",
+      "title": "Agentic AWS DevOps Engineer - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Manaus, Amazonas, Brazil",
+      "postedDate": "2026-12-21",
+      "postedTimeAgo": "1 day ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407582801",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4407579805": {
+      "id": "4407579805",
+      "title": "Agentic AWS DevOps Engineer - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Greater Rio de Janeiro",
+      "postedDate": "2026-12-20",
+      "postedTimeAgo": "2 days ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407579805",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4503733514": {
+      "id": "4503733514",
+      "title": "Principal Infrastructure Engineer Latin America",
+      "company": "Sezzle LA",
+      "location": "Latin America",
+      "postedDate": "2026-12-17",
+      "postedTimeAgo": "5 days ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/principal-infrastructure-engineer%0Alatin-america-at-sezzle-la-4503733514",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4502059820": {
+      "id": "4502059820",
+      "title": "Principal Infrastructure Engineer Argentina, Remote",
+      "company": "Sezzle LA",
+      "location": "Argentina",
+      "postedDate": "2026-12-18",
+      "postedTimeAgo": "5 days ago",
+      "salary": "",
+      "url": "https://ar.linkedin.com/jobs/view/principal-infrastructure-engineer%0Aargentina-remote-at-sezzle-la-4502059820",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4502057876": {
+      "id": "4502057876",
+      "title": "Principal Infrastructure Engineer Bogota, Colombia",
+      "company": "Sezzle LA",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "postedDate": "2026-12-18",
+      "postedTimeAgo": "5 days ago",
+      "salary": "",
+      "url": "https://co.linkedin.com/jobs/view/principal-infrastructure-engineer%0Abogota-colombia-at-sezzle-la-4502057876",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4502067545": {
+      "id": "4502067545",
+      "title": "Principal Infrastructure Engineer Brazil, Remote",
+      "company": "Sezzle LA",
+      "location": "Brazil",
+      "postedDate": "2026-12-18",
+      "postedTimeAgo": "5 days ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/principal-infrastructure-engineer%0Abrazil-remote-at-sezzle-la-4502067545",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4503054924": {
+      "id": "4503054924",
+      "title": "Site Reliability Engineer - LatAM",
+      "company": "Sporty Group",
+      "location": "Brazil",
+      "postedDate": "2026-12-16",
+      "postedTimeAgo": "6 days ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/site-reliability-engineer-latam-at-sporty-group-4503054924",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Internship",
+      "applyType": "EXTERNAL"
+    }
+  }
+}

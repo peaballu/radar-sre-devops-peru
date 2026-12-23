@@ -63,7 +63,7 @@
         '<header class="page-head">' +
           '<div class="page-head-text">' +
             '<h1 id="stack-heading" tabindex="-1">Mapa de stack</h1>' +
-            '<p class="page-sub">' + allTagsAlpha.length + ' tecnologías mencionadas en las ' + total + ' vacantes, con ' + meta.funnel.tagAssignments + ' asignaciones en total. ' + tagsSixPlus + ' etiquetas aparecen en seis o más vacantes.</p>' +
+            '<p class="page-sub">' + allTagsAlpha.length + ' tecnologías mencionadas en las ' + total + ' vacantes, con ' + meta.funnel.tagAssignments + ' asignaciones en total. ' + tagsSixPlus + ' etiquetas aparecen en seis o más vacantes. El mapa cubre solo el corte de Perú; el filtro de tecnología de Vacantes también incluye las ' + latamJobs.length + ' vacantes del extranjero.</p>' +
           '</div>' +
           '<div class="page-actions">' +
             '<a class="btn btn-secondary btn-icon-mobile" href="#/vacantes" aria-label="Ver las ' + total + ' vacantes" title="Ver vacantes">' + icon('file') + '<span class="btn-label">Ver vacantes</span></a>' +

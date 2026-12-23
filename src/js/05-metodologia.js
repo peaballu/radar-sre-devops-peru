@@ -33,6 +33,39 @@
       '<tr><td>' + esc(query.q) + '</td><td class="num">' + query.results + '</td><td><code class="code-id">' + esc(query.runId) + '</code></td><td><code class="code-id">' + esc(query.datasetId) + '</code></td></tr>'
     ).join('');
 
+    const lm = meta.latam;
+    const lf = lm.funnel;
+    const latamSteps = [
+      { count: lf.results, name: 'Resultados devueltos', note: lm.queries.length + ' consultas de hasta 50 resultados, con ubicación «Latin America» o «Worldwide», filtro remoto y los últimos 7 días.' },
+      { count: lf.unique, name: 'Avisos únicos', note: 'El mismo ID se cuenta una vez aunque aparezca en varias búsquedas.' },
+      { count: lf.reviewed, name: 'Avisos revisados a texto completo', note: 'Los que sugerían remoto, LATAM o «desde cualquier lugar», o que estaban publicados para un país latinoamericano.' },
+      { count: lf.relevantPostings, name: 'Avisos que admiten remoto desde LATAM', note: lf.explicit + ' fichas con mención expresa de LatAm y ' + lf.anywhere + ' con remoto «desde cualquier lugar».' },
+      { count: lf.roles, name: 'Vacantes finales curadas', note: lf.groupedPostings + ' avisos alternos agrupados en sus fichas (BairesDev, FullStack y Sezzle repiten el mismo puesto por país).' }
+    ];
+    const latamFunnelHTML = latamSteps.map((step) => {
+      const pct = Math.max(1, Math.round((step.count / latamSteps[0].count) * 100));
+      return '<li class="funnel-step">' +
+        '<span class="funnel-count">' + step.count + '</span>' +
+        '<div class="funnel-body">' +
+          '<div class="funnel-top"><span class="funnel-name">' + esc(step.name) + '</span><span class="funnel-pct">' + pct + '% de ' + latamSteps[0].count + '</span></div>' +
+          '<div class="funnel-track" aria-hidden="true"><span style="width: ' + pct + '%"></span></div>' +
+          '<p class="funnel-note">' + esc(step.note) + '</p>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+    const latamQueryRows = lm.queries.map((query) =>
+      '<tr><td>' + esc(query.q) + '</td><td>' + esc(query.location) + '</td><td class="num">' + query.count + '</td><td><code class="code-id">' + esc(query.runId) + '</code></td><td><code class="code-id">' + esc(query.datasetId) + '</code></td></tr>'
+    ).join('');
+    const latamRules = [
+      { title: 'Qué cuenta como «acepta LATAM»', text: 'El texto del aviso dice de forma expresa «LatAm» o «Latin America», o declara trabajo remoto «desde cualquier lugar», y no limita la postulación a residentes de un solo país distinto de Perú. Cada ficha muestra la frase que sostiene esa lectura.' },
+      { title: 'Qué se descartó', text: lm.excludedReasons.join(' ') },
+      { title: 'Lo que no se puede confirmar', text: 'Un aviso que acepta remoto desde LATAM no garantiza que contraten en Perú: puede exigir autorización de trabajo en el país del aviso (FullStack) o no enumerar los países elegibles (Sezzle). Confirma con la empresa antes de postular.' },
+      { title: 'Sueldo', text: 'El campo de sueldo de LinkedIn vino vacío en los ' + lf.relevantPostings + ' avisos. Sezzle publica un rango en el texto (' + 'US$ 12.500 a 20.800 al mes) y se registra como sueldo publicado; el resto queda como «No especificado».' }
+    ];
+    const latamRulesHTML = latamRules.map((rule) =>
+      '<div class="rule"><h3>' + esc(rule.title) + '</h3><p>' + esc(rule.text) + '</p></div>'
+    ).join('');
+
     const rules = [
       { title: 'Alcance', text: 'Solo LinkedIn Perú. Tres búsquedas (DevOps, SRE y Site Reliability Engineer) con ubicación Peru, fecha de publicación r604800 (últimos 7 días) y un máximo de 50 resultados cada una. No se consultaron otros portales ni otros países.' },
       { title: 'Selección', text: 'Se revisó el texto completo de 32 avisos con títulos compatibles. 25 eran relevantes para SRE, DevOps u operaciones cloud; 7 se descartaron por quedar fuera de alcance. De los 25 salieron 22 fichas tras agrupar duplicados.' },
@@ -93,6 +126,19 @@
               '<div class="rules-grid">' + rulesHTML + '</div>' +
             '</section>' +
 
+            '<section class="panel meta-section" aria-labelledby="meta-latam-title">' +
+              '<div class="panel-head"><div><h2 id="meta-latam-title">Corte «Extranjero · remoto LATAM»</h2><p class="panel-sub">' + lf.roles + ' vacantes de ' + lf.companies + ' empresas del extranjero que admiten trabajo remoto desde Latinoamérica. Corte del ' + esc(lm.snapshot.localFull) + '.</p></div></div>' +
+              '<ol class="funnel">' + latamFunnelHTML + '</ol>' +
+              '<div class="table-scroll">' +
+                '<table class="data-table">' +
+                  '<caption class="sr-only">Consultas del corte LATAM con ubicación, resultados y identificadores</caption>' +
+                  '<thead><tr><th scope="col">Consulta</th><th scope="col">Ubicación</th><th scope="col" class="num">Avisos devueltos</th><th scope="col">Run ID</th><th scope="col">Dataset ID</th></tr></thead>' +
+                  '<tbody>' + latamQueryRows + '</tbody>' +
+                '</table>' +
+              '</div>' +
+              '<div class="rules-grid">' + latamRulesHTML + '</div>' +
+            '</section>' +
+
             '<section class="panel meta-section" aria-labelledby="meta-limits-title">' +
               '<div class="panel-head"><div><h2 id="meta-limits-title">Lo que este corte no puede afirmar</h2><p class="panel-sub">Límites de la muestra, de la fuente y de esta página.</p></div></div>' +
               '<ul class="limit-list">' + limitsHTML + '</ul>' +
@@ -109,12 +155,13 @@
             '<dl class="meta-dl">' +
               '<div class="fact"><dt>Corte local</dt><dd>' + esc(meta.snapshot.localFull) + '</dd></div>' +
               '<div class="fact"><dt>UTC</dt><dd>' + esc(meta.snapshot.utcFull) + '</dd></div>' +
-              '<div class="fact"><dt>Fuente</dt><dd>LinkedIn Perú</dd></div>' +
+              '<div class="fact"><dt>Fuente</dt><dd>LinkedIn Perú y búsquedas LATAM</dd></div>' +
+              '<div class="fact"><dt>Corte LATAM</dt><dd>' + esc(meta.latam.snapshot.localFull) + '</dd></div>' +
               '<div class="fact"><dt>Ventana</dt><dd>Últimos 7 días (<code class="code-id">r604800</code>)</dd></div>' +
               '<div class="fact"><dt>Recolector</dt><dd><code class="code-id">' + esc(meta.actor) + '</code></dd></div>' +
               '<div class="fact"><dt>Muestra</dt><dd>' + f.results + ' filas · ' + f.unique + ' avisos únicos</dd></div>' +
-              '<div class="fact"><dt>Fichas</dt><dd>' + f.roles + ' vacantes · ' + f.companies + ' empresas</dd></div>' +
-              '<div class="fact"><dt>Archivo CSV</dt><dd>' + f.roles + ' filas · 17 columnas</dd></div>' +
+              '<div class="fact"><dt>Fichas</dt><dd>' + f.roles + ' de Perú · ' + meta.latam.funnel.roles + ' del extranjero</dd></div>' +
+              '<div class="fact"><dt>Archivo CSV</dt><dd>' + (f.roles + meta.latam.funnel.roles) + ' filas · 19 columnas</dd></div>' +
             '</dl>' +
             '<p class="aside-note">Instantánea del ' + esc(meta.snapshot.localDateLabel) + '. No se actualiza automáticamente.</p>' +
           '</aside>' +

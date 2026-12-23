@@ -213,6 +213,12 @@
     }
     if (event.target.closest('#export-csv')) { exportFiltered(); return; }
     if (event.target.closest('#clear-filters') || event.target.closest('#empty-reset')) { resetFilters(); return; }
+    const scopeBtn = event.target.closest('#scope-switch .scope-btn');
+    if (scopeBtn) {
+      state.scope = scopeBtn.dataset.scope;
+      updateVacantes();
+      return;
+    }
     const tab = event.target.closest('#category-tabs .tab');
     if (tab && !tab.disabled) {
       state.category = tab.dataset.category;
@@ -294,6 +300,11 @@
   });
 
   window.addEventListener('hashchange', handleRouteChange);
+
+  // Los gráficos leen variables CSS al dibujarse: se redibujan al cambiar de tema.
+  document.addEventListener('radar:themechange', () => {
+    if (state.route === 'pulso' || state.route === 'stack') renderRoute(state.route);
+  });
 
   // ---------- arranque ----------
   scrim.setAttribute('aria-hidden', 'true');

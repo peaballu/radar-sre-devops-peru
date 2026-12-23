@@ -19,6 +19,9 @@
     const caveat = job.caveat
       ? '<p class="detail-caveat">' + icon('alert') + '<span><strong>Salvedad del aviso.</strong> ' + esc(job.caveat) + '</span></p>'
       : '';
+    const latamBlock = job.latam
+      ? '<div class="detail-latam"><span class="detail-latam-title">' + (job.latam.level === 'explicit' ? 'Elegibilidad desde Latinoamérica: mención expresa.' : 'Elegibilidad desde Latinoamérica: remoto «desde cualquier lugar».') + '</span> ' + esc(job.latam.evidence) + (job.latam.caveat ? ' <span class="detail-latam-caveat">' + esc(job.latam.caveat) + '</span>' : '') + '</div>'
+      : '';
     return '' +
       '<p class="detail-summary">' + esc(job.summary) + '</p>' +
       '<div class="detail-grid">' +
@@ -41,7 +44,7 @@
         '<h4 class="detail-label">Tecnologías mencionadas (' + job.stack.length + ')</h4>' +
         '<div class="chips">' + chips + '</div>' +
       '</div>' +
-      groups + alternates + caveat +
+      latamBlock + groups + alternates + caveat +
       '<div class="detail-source">' +
         '<p class="detail-source-text">Título original en LinkedIn: «' + esc(job.sourceTitle) + '» · ID <code class="code-id">' + esc(job.id) + '</code></p>' +
         '<a class="btn btn-secondary btn-sm detail-linkedin" href="' + esc(job.url) + '" target="_blank" rel="noopener noreferrer">Abrir en LinkedIn ' + icon('external') + '</a>' +
@@ -83,7 +86,7 @@
                 '<span>' + esc(job.title) + '</span>' + icon('chevron', 'chev') +
               '</button>' +
             '</h3>' +
-            '<p class="job-sub"><span class="job-company">' + esc(job.company) + '</span><span class="meta-sep" aria-hidden="true">·</span><span class="job-loc">' + esc(job.location) + '</span></p>' +
+            '<p class="job-sub"><span class="job-company">' + esc(job.company) + '</span><span class="meta-sep" aria-hidden="true">·</span><span class="job-loc">' + esc(job.location) + '</span>' + (job.scope === 'latam' ? '<span class="scope-badge" title="Aviso del extranjero que acepta trabajo remoto desde Latinoamérica">Extranjero · LATAM</span>' : '') + '</p>' +
           '</div>' +
           '<div class="job-cell job-modality" aria-label="Modalidad: ' + esc(job.modality) + '">' +
             '<span class="cell-label" aria-hidden="true">Modalidad</span>' + modalityMarkup(job) +
@@ -114,7 +117,7 @@
         '<header class="page-head">' +
           '<div class="page-head-text">' +
             '<h1 id="vac-heading" tabindex="-1">Radar SRE &amp; DevOps</h1>' +
-            '<p class="page-sub">' + total + ' vacantes de SRE, DevOps y operaciones cloud publicadas en LinkedIn Perú durante los últimos 7 días. Puesto, empresa, sueldo, stack y enlace directo en cada ficha.</p>' +
+            '<p class="page-sub" id="page-sub"></p>' +
           '</div>' +
           '<div class="page-actions">' +
             '<button type="button" class="btn btn-primary btn-export" id="export-csv" title="Exportar las vacantes que cumplen los filtros actuales">' + icon('download') + '<span class="btn-label-wide">Exportar CSV</span><span class="btn-label-short">CSV</span></button>' +
@@ -122,11 +125,17 @@
           '</div>' +
         '</header>' +
 
+        '<div class="scope-switch" id="scope-switch" role="group" aria-label="Alcance geográfico de las vacantes">' +
+          '<button type="button" class="scope-btn" data-scope="todas" aria-pressed="true">Todas<span class="scope-count">0</span></button>' +
+          '<button type="button" class="scope-btn" data-scope="peru" aria-pressed="false">Perú<span class="scope-count">0</span></button>' +
+          '<button type="button" class="scope-btn" data-scope="latam" aria-pressed="false">Extranjero · remoto LATAM<span class="scope-count">0</span></button>' +
+        '</div>' +
+
         '<div class="kpis" role="group" aria-label="Indicadores de la vista actual">' +
-          '<div class="kpi"><p class="kpi-label">Vacantes en vista</p><p class="kpi-line"><span class="kpi-value" id="kpi-roles">' + total + '</span><span class="kpi-unit">de <span id="kpi-roles-total">' + total + '</span></span></p><p class="kpi-note">curadas de ' + meta.funnel.unique + ' avisos únicos</p></div>' +
-          '<div class="kpi"><p class="kpi-label">Empresas</p><p class="kpi-line"><span class="kpi-value" id="kpi-companies">' + companyTotal + '</span><span class="kpi-unit">en la vista</span></p><p class="kpi-note" id="kpi-companies-note">de ' + companyTotal + ' en el corte</p></div>' +
+          '<div class="kpi"><p class="kpi-label">Vacantes en vista</p><p class="kpi-line"><span class="kpi-value" id="kpi-roles">' + allJobs.length + '</span><span class="kpi-unit">de <span id="kpi-roles-total">' + allJobs.length + '</span></span></p><p class="kpi-note" id="kpi-roles-note"></p></div>' +
+          '<div class="kpi"><p class="kpi-label">Empresas</p><p class="kpi-line"><span class="kpi-value" id="kpi-companies">0</span><span class="kpi-unit">en la vista</span></p><p class="kpi-note" id="kpi-companies-note"></p></div>' +
           '<div class="kpi"><p class="kpi-label">Modalidad</p><p class="kpi-line"><span class="kpi-value" id="kpi-remote">0</span><span class="kpi-unit">remotas</span></p><p class="kpi-note" id="kpi-mod-note"></p></div>' +
-          '<div class="kpi"><p class="kpi-label">Sueldo publicado</p><p class="kpi-line"><span class="kpi-value" id="kpi-salary">0</span><span class="kpi-unit">de <span id="kpi-salary-total">' + total + '</span></span></p><p class="kpi-note" id="kpi-salary-note"></p></div>' +
+          '<div class="kpi"><p class="kpi-label">Sueldo publicado</p><p class="kpi-line"><span class="kpi-value" id="kpi-salary">0</span><span class="kpi-unit">de <span id="kpi-salary-total">' + allJobs.length + '</span></span></p><p class="kpi-note" id="kpi-salary-note"></p></div>' +
         '</div>' +
 
         '<div class="tabs" id="category-tabs" role="tablist" aria-label="Filtrar por familia de rol"></div>' +
@@ -137,7 +146,7 @@
               '<option value="todas">Todas</option><option value="Remoto">Remoto</option><option value="Híbrido">Híbrido</option><option value="No especificado">No especificado</option>' +
             '</select></span></label>' +
             '<label class="field field-tech"><span class="field-label">Tecnología</span><span class="select-wrap"><select id="filter-tech"><option value="todas">Todas las tecnologías</option>' +
-              allTagsAlpha.map((tag) => '<option value="' + esc(tag) + '">' + esc(tag) + '</option>').join('') +
+              allTagsAll.map((tag) => '<option value="' + esc(tag) + '">' + esc(tag) + '</option>').join('') +
             '</select></span></label>' +
             '<label class="field field-sort"><span class="field-label">Orden</span><span class="select-wrap"><select id="sort-by">' +
               '<option value="recent">Más recientes</option><option value="oldest">Más antiguas</option><option value="company">Empresa (A–Z)</option>' +
@@ -161,7 +170,7 @@
         '</div>' +
 
         '<footer class="list-foot" id="vacantes-foot">' +
-          '<p>' + total + ' vacantes curadas de ' + meta.funnel.unique + ' avisos únicos en LinkedIn Perú. «No especificado» significa que el campo de sueldo no publica monto.</p>' +
+          '<p id="foot-text"></p>' +
           '<a href="#/metodologia">Cómo se eligió este corte</a>' +
         '</footer>' +
       '</section>';
@@ -178,8 +187,39 @@
 
   function updateVacantes() {
     if (state.route !== 'vacantes' || !document.getElementById('category-tabs')) return;
-    const { counts, rows } = viewData();
+    const { counts, rows, scopeCounts } = viewData();
     const tabsEl = document.getElementById('category-tabs');
+    const poolJobs = state.scope === 'todas' ? allJobs : allJobs.filter((j) => (state.scope === 'latam') === isLatam(j));
+    const poolTotal = poolJobs.length;
+    const poolFirms = new Set(poolJobs.map((j) => j.company)).size;
+    const lf = meta.latam.funnel;
+    for (const btn of document.querySelectorAll('#scope-switch .scope-btn')) {
+      const key = btn.dataset.scope;
+      btn.setAttribute('aria-pressed', state.scope === key ? 'true' : 'false');
+      btn.querySelector('.scope-count').textContent = String(scopeCounts[key]);
+    }
+    const subEl = document.getElementById('page-sub');
+    if (subEl) {
+      subEl.textContent = state.scope === 'peru'
+        ? total + ' vacantes de SRE, DevOps y operaciones cloud publicadas en LinkedIn Perú durante los últimos 7 días. Puesto, empresa, sueldo, stack y enlace directo en cada ficha.'
+        : state.scope === 'latam'
+          ? latamJobs.length + ' vacantes de empresas del extranjero cuyo texto admite trabajo remoto desde Latinoamérica. Revisa la elegibilidad en cada detalle: algunas piden autorización de trabajo en el país del aviso.'
+          : allJobs.length + ' vacantes de SRE, DevOps y operaciones cloud: ' + total + ' publicadas en LinkedIn Perú y ' + latamJobs.length + ' del extranjero que admiten trabajo remoto desde Latinoamérica. Puesto, empresa, sueldo, stack y enlace directo en cada ficha.';
+    }
+    const rolesNote = document.getElementById('kpi-roles-note');
+    if (rolesNote) {
+      rolesNote.textContent = state.scope === 'peru' ? 'curadas de ' + meta.funnel.unique + ' avisos únicos'
+        : state.scope === 'latam' ? 'curadas de ' + lf.unique + ' avisos únicos'
+        : 'dos cortes: Perú y remoto LATAM';
+    }
+    const footEl = document.getElementById('foot-text');
+    if (footEl) {
+      footEl.textContent = (state.scope === 'peru' ? total + ' vacantes curadas de ' + meta.funnel.unique + ' avisos únicos en LinkedIn Perú.'
+        : state.scope === 'latam' ? latamJobs.length + ' vacantes curadas de ' + lf.unique + ' avisos únicos en búsquedas de LinkedIn para Latinoamérica y el mundo.'
+        : allJobs.length + ' vacantes de dos cortes: ' + total + ' de LinkedIn Perú y ' + latamJobs.length + ' del extranjero con remoto LATAM.') + ' «No especificado» significa que el campo de sueldo no publica monto.';
+    }
+    const roleTotalEl = document.getElementById('kpi-roles-total');
+    if (roleTotalEl) roleTotalEl.textContent = String(poolTotal);
 
     for (const btn of tabsEl.querySelectorAll('.tab')) {
       const cat = btn.dataset.category;
@@ -202,7 +242,7 @@
     const missingSalary = rows.length - withSalary;
     document.getElementById('kpi-roles').textContent = String(rows.length);
     document.getElementById('kpi-companies').textContent = String(firms);
-    document.getElementById('kpi-companies-note').textContent = 'de ' + companyTotal + ' en el corte';
+    document.getElementById('kpi-companies-note').textContent = 'de ' + poolFirms + ' en el alcance elegido';
     document.getElementById('kpi-remote').textContent = String(remote);
     document.getElementById('kpi-mod-note').textContent = hybrid + ' híbridas · ' + unspecified + ' sin indicar';
     document.getElementById('kpi-salary').textContent = String(withSalary);
@@ -216,7 +256,7 @@
     if (techSelect) techSelect.value = state.tech;
     if (sortSelect) sortSelect.value = state.sort;
 
-    const hasFilters = Boolean(state.query.trim()) || state.modality !== 'todas' || state.tech !== 'todas' || state.category !== 'Todas';
+    const hasFilters = Boolean(state.query.trim()) || state.modality !== 'todas' || state.tech !== 'todas' || state.category !== 'Todas' || state.scope !== 'todas';
     const clearBtn = document.getElementById('clear-filters');
     if (clearBtn) clearBtn.hidden = !hasFilters;
     const exportBtn = document.getElementById('export-csv');
@@ -225,7 +265,7 @@
       exportBtn.setAttribute('aria-disabled', rows.length === 0 ? 'true' : 'false');
     }
     const countEl = document.getElementById('result-count');
-    if (countEl) countEl.textContent = rows.length + ' de ' + total + ' vacantes';
+    if (countEl) countEl.textContent = rows.length + ' de ' + poolTotal + ' vacantes';
 
     const head = document.getElementById('job-head');
     const list = document.getElementById('job-list');
@@ -241,11 +281,12 @@
       if (!hasRows) {
         const parts = [];
         if (state.query.trim()) parts.push('la búsqueda «' + state.query.trim() + '»');
+        if (state.scope !== 'todas') parts.push('el alcance «' + (state.scope === 'latam' ? 'Extranjero · remoto LATAM' : 'Perú') + '»');
         if (state.category !== 'Todas') parts.push('la familia ' + state.category);
         if (state.modality !== 'todas') parts.push('la modalidad ' + state.modality);
         if (state.tech !== 'todas') parts.push('la tecnología ' + state.tech);
         document.getElementById('empty-copy').textContent = parts.length
-          ? 'Ninguna de las ' + total + ' vacantes del corte combina ' + parts.join(', ') + '. Prueba quitar un filtro o vuelve al listado completo.'
+          ? 'Ninguna de las ' + allJobs.length + ' vacantes del radar combina ' + parts.join(', ') + '. Prueba quitar un filtro o vuelve al listado completo.'
           : 'No hay vacantes que mostrar con los filtros actuales.';
       }
     }
@@ -268,7 +309,7 @@
   }
 
   function applyTechFromRow(tag) {
-    if (!tagCounts.has(tag)) return;
+    if (!tagCountsAll.has(tag)) return;
     state.tech = tag;
     syncSearchControls();
     updateVacantes();
@@ -281,6 +322,7 @@
     state.query = '';
     state.modality = 'todas';
     state.category = 'Todas';
+    state.scope = 'todas';
     state.tech = tag;
     syncSearchControls();
     if (state.route === 'vacantes') {
@@ -294,6 +336,7 @@
   function resetFilters() {
     state.query = '';
     state.category = 'Todas';
+    state.scope = 'todas';
     state.modality = 'todas';
     state.tech = 'todas';
     syncSearchControls();
@@ -303,16 +346,16 @@
   }
 
   const CSV_COLUMNS = [
-    'puesto', 'empresa', 'ubicacion', 'modalidad', 'categoria', 'sueldo', 'stack',
+    'alcance', 'puesto', 'empresa', 'ubicacion', 'modalidad', 'categoria', 'sueldo', 'stack',
     'publicado', 'publicado_relativo', 'enlace', 'id', 'experiencia', 'contrato',
-    'resumen', 'nota_sueldo', 'nota_agrupacion', 'salvedad'
+    'resumen', 'nota_sueldo', 'nota_agrupacion', 'salvedad', 'evidencia_latam'
   ];
   const csvCell = (value) => '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
   function csvFor(rows) {
     const lines = rows.map((job) => [
-      job.title, job.company, job.location, job.modality, job.category, job.salary, job.stack.join('; '),
+      isLatam(job) ? 'Extranjero · remoto LATAM' : 'Perú', job.title, job.company, job.location, job.modality, job.category, job.salary, job.stack.join('; '),
       job.postedDate, job.postedAgoEs, job.url, job.id, job.experience, job.contract,
-      job.summary, job.salaryNote, job.groupNote || '', job.caveat || ''
+      job.summary, job.salaryNote, job.groupNote || '', job.caveat || (job.latam ? job.latam.caveat : '') || '', job.latam ? job.latam.evidence : ''
     ].map(csvCell).join(','));
     return '\uFEFF' + [CSV_COLUMNS.map(csvCell).join(','), ...lines].join('\r\n') + '\r\n';
   }
@@ -327,7 +370,7 @@
   function exportFiltered() {
     const { rows } = viewData();
     if (!rows.length) return;
-    downloadText('radar-sre-devops-peru-vista.csv', csvFor(rows), 'text/csv;charset=utf-8');
+    downloadText('radar-sre-devops-vista.csv', csvFor(rows), 'text/csv;charset=utf-8');
     announce(rows.length + ' vacantes exportadas en CSV.');
   }
   function downloadFullCsv() {

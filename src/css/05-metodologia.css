@@ -15,7 +15,7 @@
 .funnel-name { color: var(--text); font-size: 13px; line-height: 19px; font-weight: 500; }
 .funnel-pct { flex: none; color: var(--faint); font-size: 11.5px; line-height: 17px; font-variant-numeric: tabular-nums; }
 .funnel-track { height: 5px; margin-top: 7px; overflow: hidden; border-radius: 3px; background: var(--rule); }
-.funnel-track span { display: block; height: 100%; border-radius: inherit; background: #bfd3d8; }
+.funnel-track span { display: block; height: 100%; border-radius: inherit; background: var(--funnel-fill); }
 .funnel-step:last-child .funnel-track span { background: var(--accent); }
 .funnel-note { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 17px; text-wrap: pretty; }
 
@@ -39,7 +39,7 @@
 
 .limit-list { margin-top: 10px; list-style: none; }
 .limit-list li { position: relative; padding: 10px 0 10px 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12.5px; line-height: 19.5px; text-wrap: pretty; }
-.limit-list li::before { content: ""; position: absolute; left: 1px; top: 17px; width: 5px; height: 5px; border-radius: 50%; background: #9cb0b7; }
+.limit-list li::before { content: ""; position: absolute; left: 1px; top: 17px; width: 5px; height: 5px; border-radius: 50%; background: var(--dot-limit); }
 .limit-list strong { color: var(--text); font-weight: 500; }
 
 .meta-aside { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 10px; padding: 17px 18px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }

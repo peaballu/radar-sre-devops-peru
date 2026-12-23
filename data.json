@@ -1,7 +1,7 @@
 {
   "meta": {
     "product": "Radar de guardia",
-    "generatedAt": "2026-12-23T04:36:55.970Z",
+    "generatedAt": "2026-12-23T05:14:17.557Z",
     "actor": "valig/linkedin-jobs-scraper",
     "source": "LinkedIn Perú",
     "datePosted": "r604800",
@@ -21,8 +21,8 @@
       "roles": 22,
       "companies": 16,
       "groupedPostings": 3,
-      "uniqueTags": 78,
-      "tagAssignments": 224,
+      "uniqueTags": 81,
+      "tagAssignments": 230,
       "emptySalaryRows": 75,
       "emptyApplyUrlRows": 75
     },
@@ -54,7 +54,84 @@
       "CloudOps",
       "MLOps",
       "AIOps"
-    ]
+    ],
+    "latam": {
+      "source": "LinkedIn (búsquedas en Latinoamérica y mundial)",
+      "snapshot": {
+        "fetchedAt": "2026-12-23T05:09:16.356Z",
+        "localFull": "23 dic 2026 · 00:09 PET",
+        "localShort": "23 dic · 00:09 PET"
+      },
+      "funnel": {
+        "results": 350,
+        "unique": 262,
+        "reviewed": 42,
+        "relevantPostings": 15,
+        "roles": 8,
+        "companies": 4,
+        "groupedPostings": 7,
+        "explicit": 5,
+        "anywhere": 3,
+        "salaryPublished": 1
+      },
+      "queries": [
+        {
+          "q": "DevOps",
+          "location": "Latin America",
+          "count": 50,
+          "runId": "7Acrbk2z8UmcMKgPv",
+          "datasetId": "pYw9bK3HsqvCGa7jC"
+        },
+        {
+          "q": "SRE",
+          "location": "Latin America",
+          "count": 50,
+          "runId": "IdFlXG99y5iGKqexM",
+          "datasetId": "l7QTvOZn8h7OVhAEk"
+        },
+        {
+          "q": "Site Reliability Engineer",
+          "location": "Latin America",
+          "count": 50,
+          "runId": "PjjVYJfeAbOjvPFCu",
+          "datasetId": "fPityiSb6bSgdIGdd"
+        },
+        {
+          "q": "DevOps Engineer LATAM remote",
+          "location": "Worldwide",
+          "count": 50,
+          "runId": "wBnIRAcNZ6glqhEgT",
+          "datasetId": "HQybqWgAplWs2h7T1"
+        },
+        {
+          "q": "Site Reliability Engineer LATAM remote",
+          "location": "Worldwide",
+          "count": 50,
+          "runId": "Xzskt8hl4EyAA1zZ1",
+          "datasetId": "gvxlKhigDuECLLzhh"
+        },
+        {
+          "q": "Platform Engineer Latin America",
+          "location": "Worldwide",
+          "count": 50,
+          "runId": "GarMg07iwyhRSyeUU",
+          "datasetId": "cegqTBhFwFD0d5fyl"
+        },
+        {
+          "q": "DevOps",
+          "location": "Worldwide",
+          "count": 50,
+          "runId": "TxgWg4NYcYVEwfvkc",
+          "datasetId": "9IUrZedNKIQijz67U"
+        }
+      ],
+      "excludedReasons": [
+        "Remoto solo para residentes de un país (KnowBe4 y Intelex en Brasil, SII Group en Chile, Kake por país, FullStack Colombia).",
+        "Remoto condicionado a «jurisdicciones aprobadas» sin listarlas (Chainlink Labs).",
+        "Modalidad presencial o híbrida, o puesto que no es de SRE, DevOps o plataforma.",
+        "Coforge Brasil: el mismo puesto ya está en la ficha de Coforge del corte Perú."
+      ]
+    }
   },
   "tagGroups": [
     {
@@ -75,7 +152,8 @@
         "EKS",
         "AKS",
         "Linux",
-        "Windows Server"
+        "Windows Server",
+        "Cilium"
       ]
     },
     {
@@ -107,7 +185,8 @@
         "GitHub",
         "Jira",
         "ServiceNow",
-        "APIOps"
+        "APIOps",
+        "Argo CD"
       ]
     },
     {
@@ -125,6 +204,7 @@
         "Log Analytics (KQL)",
         "CloudWatch",
         "Loki",
+        "Tempo",
         "SLO/SLI"
       ]
     },
@@ -135,6 +215,7 @@
         "Bash",
         "PowerShell",
         "TypeScript",
+        "Go",
         "SQL"
       ]
     },
@@ -142,6 +223,9 @@
       "name": "Datos, ML e IA",
       "tags": [
         "PostgreSQL",
+        "MySQL",
+        "Aurora RDS",
+        "BigQuery",
         "SQL Server",
         "MongoDB Atlas",
         "Databricks",
@@ -211,6 +295,7 @@
         "Entra ID"
       ],
       "salaryNote": "Sin monto. La oferta menciona «excellent compensation in USD» o en moneda local, sin cifras.",
+      "scope": "peru",
       "sourceTitle": "DevOps Engineer (Azure) - Remote Work | REF#302679",
       "url": "https://pe.linkedin.com/jobs/view/devops-engineer-azure-remote-work-ref%23302679-at-bairesdev-4497035505",
       "postedDate": "2026-12-23",
@@ -249,6 +334,7 @@
         "IaC"
       ],
       "salaryNote": "Sin monto. La oferta menciona «excellent compensation in USD» o en moneda local, sin cifras.",
+      "scope": "peru",
       "sourceTitle": "Senior DevOps Engineer - Remote Work",
       "url": "https://pe.linkedin.com/jobs/view/senior-devops-engineer-remote-work-at-bairesdev-4504489370",
       "postedDate": "2026-12-22",
@@ -294,6 +380,7 @@
         "SLO/SLI"
       ],
       "salaryNote": "Sin monto. La oferta menciona «excellent compensation in USD» o en moneda local, sin cifras.",
+      "scope": "peru",
       "sourceTitle": "Senior Site Reliability Engineer (SRE) - Remote Work | REF#300540",
       "url": "https://pe.linkedin.com/jobs/view/senior-site-reliability-engineer-sre-remote-work-ref%23300540-at-bairesdev-4505487724",
       "postedDate": "2026-12-22",
@@ -335,6 +422,7 @@
         "SLO/SLI"
       ],
       "salaryNote": "Sin monto. La oferta menciona «excellent compensation in USD» o en moneda local, sin cifras.",
+      "scope": "peru",
       "sourceTitle": "Site Reliability Engineer (AWS & EKS) - Remote Work",
       "url": "https://pe.linkedin.com/jobs/view/site-reliability-engineer-aws-eks-remote-work-at-bairesdev-4504608033",
       "postedDate": "2026-12-22",
@@ -382,6 +470,7 @@
         "Jira"
       ],
       "salaryNote": "Sin monto. Menciona «compensación competitiva», bonos por desempeño y utilidades.",
+      "scope": "peru",
       "sourceTitle": "DEVSECOPS ENGINEER",
       "url": "https://pe.linkedin.com/jobs/view/devsecops-engineer-at-banco-de-cr%C3%A9dito-bcp-4493908488",
       "postedDate": "2026-12-22",
@@ -429,6 +518,7 @@
         "DAST"
       ],
       "salaryNote": "Sin monto. Solicita indicar pretensiones salariales al postular.",
+      "scope": "peru",
       "sourceTitle": "DevOps Especialista",
       "url": "https://pe.linkedin.com/jobs/view/devops-especialista-at-idm-technology-4505401943",
       "postedDate": "2026-12-22",
@@ -476,6 +566,7 @@
         "DAST"
       ],
       "salaryNote": "Sin monto. Solicita indicar pretensiones salariales al postular; contrato en planilla.",
+      "scope": "peru",
       "sourceTitle": "Especialista DevOps Senior [SEGUROS]",
       "url": "https://pe.linkedin.com/jobs/view/especialista-devops-senior-seguros-at-idm-technology-4505401935",
       "postedDate": "2026-12-22",
@@ -524,6 +615,7 @@
         "MongoDB Atlas"
       ],
       "salaryNote": "Sin monto. Menciona «competitive pay in USD».",
+      "scope": "peru",
       "sourceTitle": "Senior DevOps/Platform Engineer - Remote - Peru",
       "url": "https://pe.linkedin.com/jobs/view/senior-devops-platform-engineer-remote-peru-at-kake-4503146244",
       "postedDate": "2026-12-22",
@@ -570,6 +662,7 @@
         "Terraform"
       ],
       "salaryNote": "Sin monto. Indica planilla desde el primer día, contrato inicial de 6 meses y beneficios de ley.",
+      "scope": "peru",
       "sourceTitle": "Ingeniero DevOps Junior | Manantial Tecnológico | Lima",
       "url": "https://pe.linkedin.com/jobs/view/ingeniero-devops-junior-manantial-tecnol%C3%B3gico-lima-at-manantial-tecnol%C3%B3gico-4505460200",
       "postedDate": "2026-12-22",
@@ -614,10 +707,14 @@
         "Bash",
         "PowerShell",
         "PostgreSQL",
+        "MySQL",
+        "Aurora RDS",
+        "BigQuery",
         "SQL Server",
         "ServiceNow"
       ],
       "salaryNote": "Sin monto. Menciona «competitive salary» y beneficios: seguro de salud privado, seguro oncológico, seguro de vida y 30 días de vacaciones.",
+      "scope": "peru",
       "sourceTitle": "Senior CloudOps Engineer",
       "url": "https://pe.linkedin.com/jobs/view/senior-cloudops-engineer-at-paysafe-4496243234",
       "postedDate": "2026-12-22",
@@ -662,10 +759,14 @@
         "Bash",
         "PowerShell",
         "PostgreSQL",
+        "MySQL",
+        "Aurora RDS",
+        "BigQuery",
         "SQL Server",
         "ServiceNow"
       ],
       "salaryNote": "Sin monto. Menciona «competitive salary» y beneficios: seguro de salud privado, seguro oncológico, seguro de vida y 30 días de vacaciones.",
+      "scope": "peru",
       "sourceTitle": "CloudOps Engineer",
       "url": "https://pe.linkedin.com/jobs/view/cloudops-engineer-at-paysafe-4496225871",
       "postedDate": "2026-12-22",
@@ -713,6 +814,7 @@
         "CloudWatch"
       ],
       "salaryNote": "Sin monto ni mención de compensación en la oferta.",
+      "scope": "peru",
       "sourceTitle": "DevOps Engineer AWS | Terraform, Kubernetes & CI/CD | Remoto",
       "url": "https://pe.linkedin.com/jobs/view/devops-engineer-aws-terraform-kubernetes-ci-cd-remoto-at-seidor-4503134540",
       "postedDate": "2026-12-21",
@@ -758,6 +860,7 @@
         "FastAPI"
       ],
       "salaryNote": "Sin monto ni mención de compensación en la oferta.",
+      "scope": "peru",
       "sourceTitle": "MLOps Platform Engineer",
       "url": "https://pe.linkedin.com/jobs/view/mlops-platform-engineer-at-yape-4504879822",
       "postedDate": "2026-12-21",
@@ -818,6 +921,7 @@
           "linkLabel": "Ver aviso variante en LinkedIn"
         }
       ],
+      "scope": "peru",
       "sourceTitle": "Senior Site Reliability Engineer (SRE)",
       "url": "https://pe.linkedin.com/jobs/view/senior-site-reliability-engineer-sre-at-coforge-4504324101",
       "postedDate": "2026-12-19",
@@ -864,6 +968,7 @@
         "Azure ML"
       ],
       "salaryNote": "Sin monto ni mención de compensación en la oferta.",
+      "scope": "peru",
       "sourceTitle": "MLOps Engineer | Operación y Despliegue de Modelos de IA | Remoto LATAM y Europa | Perú",
       "url": "https://pe.linkedin.com/jobs/view/mlops-engineer-operaci%C3%B3n-y-despliegue-de-modelos-de-ia-remoto-latam-y-europa-per%C3%BA-at-sapindex-4504366983",
       "postedDate": "2026-12-19",
@@ -903,6 +1008,7 @@
         "Cloud"
       ],
       "salaryNote": "Sin monto. Menciona beneficios como EPS al 100 %, Udemy, línea de carrera y kit ergonómico.",
+      "scope": "peru",
       "sourceTitle": "Ingeniero Devops/Remoto",
       "url": "https://pe.linkedin.com/jobs/view/ingeniero-devops-remoto-at-indra-group-4502570713",
       "postedDate": "2026-12-18",
@@ -945,6 +1051,7 @@
         "CI/CD"
       ],
       "salaryNote": "Sin monto. Menciona participación en utilidades y capacitación continua.",
+      "scope": "peru",
       "sourceTitle": "Arquitecto DevOps",
       "url": "https://pe.linkedin.com/jobs/view/arquitecto-devops-at-metrica-per%C3%BA-4503795919",
       "postedDate": "2026-12-18",
@@ -992,6 +1099,7 @@
         "IaC"
       ],
       "salaryNote": "Sin monto ni mención de compensación en la oferta.",
+      "scope": "peru",
       "sourceTitle": "Ingeniero AIOps y Automatización (Remoto)(Exp en Banca) K1226",
       "url": "https://pe.linkedin.com/jobs/view/ingeniero-aiops-y-automatizaci%C3%B3n-remoto-exp-en-banca-k1226-at-keppri-4502073191",
       "postedDate": "2026-12-18",
@@ -1038,6 +1146,7 @@
         "OWASP"
       ],
       "salaryNote": "Sin monto. Menciona planilla, EPS 100 %, Udemy y beneficios corporativos.",
+      "scope": "peru",
       "sourceTitle": "Ingeniero DevOps Senior",
       "url": "https://pe.linkedin.com/jobs/view/ingeniero-devops-senior-at-indra-group-4501632117",
       "postedDate": "2026-12-16",
@@ -1083,6 +1192,7 @@
       ],
       "salaryNote": "Sin monto. Menciona remuneración en planilla y beneficios corporativos.",
       "caveat": "El párrafo de «Misión» del aviso habla de liderar pruebas ISTQB y testing ágil, en desacuerdo con los requisitos DevOps y APIOps del mismo texto. Se conserva el aviso por sus requisitos y su enlace.",
+      "scope": "peru",
       "sourceTitle": "DevSecOps Engineer",
       "url": "https://pe.linkedin.com/jobs/view/devsecops-engineer-at-inetum-4497252922",
       "postedDate": "2026-12-16",
@@ -1125,6 +1235,7 @@
         "Salt"
       ],
       "salaryNote": "Sin monto. Menciona «tailored compensation» (compensación a medida), sin cifras.",
+      "scope": "peru",
       "sourceTitle": "Site Reliability Engineer - Remote Work",
       "url": "https://pe.linkedin.com/jobs/view/site-reliability-engineer-remote-work-at-indi-staffing-services-4503208758",
       "postedDate": "2026-12-16",
@@ -1198,6 +1309,7 @@
           "linkLabel": "Ver publicación para Iquitos"
         }
       ],
+      "scope": "peru",
       "sourceTitle": "Agentic AWS DevOps Engineer - Remote - Latin America",
       "url": "https://pe.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407571904",
       "postedDate": "2026-12-22",
@@ -1209,6 +1321,483 @@
       "salaryPublished": false,
       "salary": "No especificado",
       "sourceLocation": "Cusco, Cusco, Peru"
+    },
+    {
+      "id": "4504497452",
+      "scope": "latam",
+      "title": "Site Reliability Engineer (AWS y EKS) – Remoto",
+      "company": "BairesDev",
+      "location": "Remoto · publicado para México",
+      "category": "SRE",
+      "modality": "Remoto",
+      "modalityDetail": "100% remoto, «from anywhere».",
+      "experience": "4+ años",
+      "contract": "Tiempo completo",
+      "contractDetail": "",
+      "summary": "Mantiene servicios cloud rápidos y estables: define objetivos de nivel de servicio, opera cargas en Amazon EKS, construye observabilidad, lidera la respuesta a incidentes con postmortems sin culpas y automatiza el trabajo repetitivo con scripting e IaC.",
+      "requirements": [
+        "4+ años de experiencia en SRE o DevOps.",
+        "Diseñar y operar infraestructura en AWS, con cargas en producción sobre Amazon EKS.",
+        "Definir SLOs, planificar capacidad y mejorar el rendimiento junto a los equipos de ingeniería.",
+        "Linux, redes, herramientas de monitoreo e infraestructura como código.",
+        "Inglés avanzado."
+      ],
+      "stack": [
+        "AWS",
+        "EKS",
+        "Kubernetes",
+        "Linux",
+        "IaC",
+        "SLO/SLI"
+      ],
+      "salaryNote": "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+      "latam": {
+        "level": "anywhere",
+        "evidence": "«100% remote work (from anywhere)». Compensación en USD o en moneda local a elección.",
+        "caveat": ""
+      },
+      "groupNote": "BairesDev publicó este puesto dos veces (una con la referencia REF#311192). Se muestra una sola ficha y la otra queda enlazada.",
+      "alternates": [
+        {
+          "id": "4505495404",
+          "location": "Remoto · publicado para México",
+          "note": "Mismo puesto, con referencia REF#311192.",
+          "url": "https://mx.linkedin.com/jobs/view/site-reliability-engineer-aws-eks-remote-work-ref%23311192-at-bairesdev-4505495404",
+          "postedDate": "2026-12-22",
+          "postedAgoEs": "hace 5 h",
+          "sourceTitle": "Site Reliability Engineer (AWS & EKS) - Remote Work | REF#311192",
+          "linkLabel": "Ver publicación para Remoto · publicado para México"
+        }
+      ],
+      "sourceTitle": "Site Reliability Engineer (AWS & EKS) - Remote Work",
+      "url": "https://mx.linkedin.com/jobs/view/site-reliability-engineer-aws-eks-remote-work-at-bairesdev-4504497452",
+      "postedDate": "2026-12-22",
+      "postedDateLabel": "22 dic 2026",
+      "postedDateShort": "22 dic",
+      "postedTimeAgo": "10 hours ago",
+      "postedAgoEs": "hace 10 h",
+      "hoursAgo": 10,
+      "salaryPublished": false,
+      "salary": "No especificado",
+      "sourceLocation": "Torreon Metropolitan Area"
+    },
+    {
+      "id": "4505498249",
+      "scope": "latam",
+      "title": "DevOps Engineer Senior – Remoto",
+      "company": "BairesDev",
+      "location": "Remoto · publicado para Chile",
+      "category": "DevOps",
+      "modality": "Remoto",
+      "modalityDetail": "100% remoto, «from anywhere».",
+      "experience": "4+ años",
+      "contract": "Tiempo completo",
+      "contractDetail": "",
+      "summary": "Lidera iniciativas de automatización de infraestructura y entrega continua: diseña pipelines CI/CD, define buenas prácticas, evalúa herramientas nuevas y guía a perfiles junior y semisenior en un entorno ágil.",
+      "requirements": [
+        "4+ años de experiencia en DevOps, ingeniería de infraestructura o SRE.",
+        "Dominio de una nube pública (AWS, Azure o GCP).",
+        "Infraestructura como código con Terraform, Ansible o CloudFormation.",
+        "Diseñar y mantener pipelines CI/CD, contenedores, orquestación y monitoreo.",
+        "Inglés avanzado."
+      ],
+      "stack": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Ansible",
+        "CloudFormation",
+        "CI/CD",
+        "Docker",
+        "Kubernetes"
+      ],
+      "salaryNote": "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+      "latam": {
+        "level": "anywhere",
+        "evidence": "«100% remote work (from anywhere)». Compensación en USD o en moneda local a elección.",
+        "caveat": "LinkedIn lo muestra con ubicación Chile; el texto no limita la postulación a residentes chilenos."
+      },
+      "sourceTitle": "DevOps Engineer (Senior) - Remote Work | REF#305681",
+      "url": "https://cl.linkedin.com/jobs/view/devops-engineer-senior-remote-work-ref%23305681-at-bairesdev-4505498249",
+      "postedDate": "2026-12-22",
+      "postedDateLabel": "22 dic 2026",
+      "postedDateShort": "22 dic",
+      "postedTimeAgo": "5 hours ago",
+      "postedAgoEs": "hace 5 h",
+      "hoursAgo": 5,
+      "salaryPublished": false,
+      "salary": "No especificado",
+      "sourceLocation": "Santiago Metropolitan Region, Chile",
+      "alternates": []
+    },
+    {
+      "id": "4479205968",
+      "scope": "latam",
+      "title": "Platform Engineer (GCP) – Remoto",
+      "company": "BairesDev",
+      "location": "Remoto · Latinoamérica",
+      "category": "DevOps",
+      "modality": "Remoto",
+      "modalityDetail": "100% remoto, «from anywhere».",
+      "experience": "5+ años",
+      "contract": "Tiempo completo",
+      "contractDetail": "",
+      "summary": "Construye la base de plataforma de una práctica de modernización de mainframes con IA: infraestructura en GCP, canalizaciones de datos en BigQuery y apoyo a la confiabilidad de sistemas regenerados en Java, Go o .NET.",
+      "requirements": [
+        "5+ años en ingeniería de plataforma con GCP.",
+        "Experiencia apoyando modernización de aplicaciones o re-arquitectura de sistemas heredados.",
+        "Arquitectura de datos en GCP, con BigQuery y pipelines de datos.",
+        "Experiencia en entornos de consultoría o servicios por proyecto.",
+        "Inglés avanzado."
+      ],
+      "stack": [
+        "Google Cloud",
+        "BigQuery",
+        "Go"
+      ],
+      "salaryNote": "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+      "latam": {
+        "level": "explicit",
+        "evidence": "Publicado con ubicación «Latin America» y «100% remote work (from anywhere)».",
+        "caveat": ""
+      },
+      "sourceTitle": "Platform Engineer (GCP) - Remote Work | REF#305810",
+      "url": "https://www.linkedin.com/jobs/view/platform-engineer-gcp-remote-work-ref%23305810-at-bairesdev-4479205968",
+      "postedDate": "2026-12-23",
+      "postedDateLabel": "23 dic 2026",
+      "postedDateShort": "23 dic",
+      "postedTimeAgo": "5 hours ago",
+      "postedAgoEs": "hace 5 h",
+      "hoursAgo": 5,
+      "salaryPublished": false,
+      "salary": "No especificado",
+      "sourceLocation": "Latin America",
+      "alternates": []
+    },
+    {
+      "id": "4504478941",
+      "scope": "latam",
+      "title": "Senior Platform Engineer – Remoto",
+      "company": "BairesDev",
+      "location": "Remoto · Latinoamérica",
+      "category": "DevOps",
+      "modality": "Remoto",
+      "modalityDetail": "100% remoto, «from anywhere».",
+      "experience": "5+ años",
+      "contract": "Tiempo completo",
+      "contractDetail": "",
+      "summary": "Desarrolla y optimiza sistemas de plataforma para automatizar infraestructura a gran escala: IaC, clústeres Kubernetes, pipelines CI/CD y herramientas que mejoran la productividad de los equipos de desarrollo.",
+      "requirements": [
+        "5+ años en desarrollo de software con foco en ingeniería de plataforma.",
+        "Infraestructura como código y automatización de infraestructura.",
+        "Kubernetes: orquestación y gestión de contenedores.",
+        "Diseño de pipelines CI/CD y herramientas para desarrolladores.",
+        "Inglés avanzado."
+      ],
+      "stack": [
+        "Kubernetes",
+        "IaC",
+        "CI/CD"
+      ],
+      "salaryNote": "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+      "latam": {
+        "level": "explicit",
+        "evidence": "Publicado con ubicación «Latin America» y «100% remote work (from anywhere)».",
+        "caveat": ""
+      },
+      "sourceTitle": "Senior Platform Engineer - Remote Work",
+      "url": "https://www.linkedin.com/jobs/view/senior-platform-engineer-remote-work-at-bairesdev-4504478941",
+      "postedDate": "2026-12-22",
+      "postedDateLabel": "22 dic 2026",
+      "postedDateShort": "22 dic",
+      "postedTimeAgo": "10 hours ago",
+      "postedAgoEs": "hace 10 h",
+      "hoursAgo": 10,
+      "salaryPublished": false,
+      "salary": "No especificado",
+      "sourceLocation": "Latin America",
+      "alternates": []
+    },
+    {
+      "id": "4491711398",
+      "scope": "latam",
+      "title": "DevOps (equipo I+D) – Trabajo remoto",
+      "company": "BairesDev",
+      "location": "Remoto · publicado para Paraguay",
+      "category": "DevOps",
+      "modality": "Remoto",
+      "modalityDetail": "100% remoto: «trabaja desde tu casa o donde quieras».",
+      "experience": "4+ años",
+      "contract": "Tiempo completo",
+      "contractDetail": "",
+      "summary": "Se suma al equipo de Investigación y Desarrollo de BairesDev para migrar la infraestructura a IaC, completar el modelo CI/CD, montar monitoreo y alertas, apoyar integraciones con terceros y sostener el cumplimiento de seguridad de la información.",
+      "requirements": [
+        "4+ años de experiencia como DevOps.",
+        "Experiencia con bases de datos SQL y NoSQL, microservicios y nube.",
+        "Pruebas automatizadas, procesos CI/CD y control de versiones.",
+        "Conocimiento de infraestructura de TI y de diseño de patrones.",
+        "Inglés avanzado."
+      ],
+      "stack": [
+        "IaC",
+        "CI/CD",
+        "Git",
+        "SQL"
+      ],
+      "salaryNote": "Sin monto. El aviso ofrece compensación en USD o en moneda local «muy por encima de la media», sin cifras.",
+      "latam": {
+        "level": "anywhere",
+        "evidence": "«Trabajo 100% remoto: trabaja desde tu casa o donde quieras». Compensación en USD o moneda local.",
+        "caveat": "LinkedIn lo muestra con ubicación Paraguay; el texto no limita la postulación a residentes de ese país."
+      },
+      "sourceTitle": "DevOps / I+D - Trabajo Remoto | REF#309722",
+      "url": "https://py.linkedin.com/jobs/view/devops-i%2Bd-trabajo-remoto-ref%23309722-at-bairesdev-4491711398",
+      "postedDate": "2026-12-23",
+      "postedDateLabel": "23 dic 2026",
+      "postedDateShort": "23 dic",
+      "postedTimeAgo": "6 days ago",
+      "postedAgoEs": "hace 6 días",
+      "hoursAgo": 144,
+      "salaryPublished": false,
+      "salary": "No especificado",
+      "sourceLocation": "Paraguay",
+      "alternates": []
+    },
+    {
+      "id": "4407591740",
+      "scope": "latam",
+      "title": "Agentic AWS DevOps Engineer – Remoto, Latinoamérica",
+      "company": "FullStack",
+      "location": "Remoto · Latinoamérica (publicado para Ecuador)",
+      "category": "DevOps",
+      "modality": "Remoto",
+      "modalityDetail": "100% remoto; trabajo por proyecto con clientes de EE. UU.",
+      "experience": "5+ años",
+      "contract": "Tiempo completo",
+      "contractDetail": "Por proyecto, 40 horas semanales.",
+      "summary": "Se integra al equipo de un cliente estadounidense para construir y mantener pipelines CI/CD, infraestructura como código y observabilidad en AWS, usando herramientas de IA agéntica (Cursor, Claude Code, Copilot) para acelerar la entrega.",
+      "requirements": [
+        "5+ años de experiencia como DevOps y 1 a 3 años con flujos de ingeniería asistidos por IA.",
+        "Servicios AWS (EC2, S3, Lambda, RDS, EKS) y pipelines CI/CD para aplicaciones cloud-native.",
+        "Infraestructura como código con Terraform o CloudFormation; Docker y Kubernetes.",
+        "Monitoreo y observabilidad con CloudWatch, Prometheus y Grafana.",
+        "Inglés avanzado, título universitario de cuatro años y autorización para trabajar en el país del aviso."
+      ],
+      "stack": [
+        "AWS",
+        "EKS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CloudFormation",
+        "CI/CD",
+        "Python",
+        "Bash",
+        "CloudWatch",
+        "Prometheus",
+        "Grafana",
+        "Cursor",
+        "Claude Code",
+        "Copilot"
+      ],
+      "salaryNote": "Sin monto. Menciona «competitive pay».",
+      "latam": {
+        "level": "explicit",
+        "evidence": "El título dice «Remote - Latin America» y el aviso es de una red de talento para clientes de EE. UU.",
+        "caveat": "Exige estar autorizado para trabajar en el país del aviso y no patrocina visas. Hay una publicación para Perú (Trujillo) entre las enlazadas."
+      },
+      "groupNote": "FullStack publicó el mismo rol en Ecuador, Perú (Trujillo) y dos ciudades de Brasil. Se muestra una sola ficha con Ecuador como enlace principal.",
+      "alternates": [
+        {
+          "id": "4407574884",
+          "location": "Trujillo, Perú",
+          "note": "Misma oferta; publicación para Perú.",
+          "url": "https://pe.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407574884",
+          "postedDate": "2026-12-18",
+          "postedAgoEs": "hace 4 días",
+          "sourceTitle": "Agentic AWS DevOps Engineer - Remote - Latin America",
+          "linkLabel": "Ver publicación para Trujillo"
+        },
+        {
+          "id": "4407582801",
+          "location": "Manaos, Brasil",
+          "note": "Misma oferta; publicación para Brasil.",
+          "url": "https://br.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407582801",
+          "postedDate": "2026-12-21",
+          "postedAgoEs": "hace 1 día",
+          "sourceTitle": "Agentic AWS DevOps Engineer - Remote - Latin America",
+          "linkLabel": "Ver publicación para Manaos"
+        },
+        {
+          "id": "4407579805",
+          "location": "Río de Janeiro, Brasil",
+          "note": "Misma oferta; publicación para Brasil.",
+          "url": "https://br.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407579805",
+          "postedDate": "2026-12-20",
+          "postedAgoEs": "hace 2 días",
+          "sourceTitle": "Agentic AWS DevOps Engineer - Remote - Latin America",
+          "linkLabel": "Ver publicación para Río de Janeiro"
+        }
+      ],
+      "sourceTitle": "Agentic AWS DevOps Engineer - Remote - Latin America",
+      "url": "https://ec.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407591740",
+      "postedDate": "2026-12-21",
+      "postedDateLabel": "21 dic 2026",
+      "postedDateShort": "21 dic",
+      "postedTimeAgo": "1 day ago",
+      "postedAgoEs": "hace 1 día",
+      "hoursAgo": 24,
+      "salaryPublished": false,
+      "salary": "No especificado",
+      "sourceLocation": "Machala, El Oro, Ecuador"
+    },
+    {
+      "id": "4503733514",
+      "scope": "latam",
+      "title": "Principal Infrastructure Engineer – Latinoamérica",
+      "company": "Sezzle LA",
+      "location": "Remoto · Latinoamérica",
+      "category": "SRE",
+      "modality": "Remoto",
+      "modalityDetail": "Remoto en Latinoamérica; hay avisos hermanos por país.",
+      "experience": "12+ años",
+      "contract": "Tiempo completo",
+      "contractDetail": "",
+      "summary": "Diseña, opera y escala la plataforma de pagos de Sezzle sobre AWS, Kubernetes y Aurora RDS: elimina cuellos de botella de capacidad, define SLOs y presupuestos de error, hace guardia en incidentes graves y construye herramientas de SRE asistidas por IA.",
+      "requirements": [
+        "12+ años en infraestructura, plataforma, SRE o desarrollo, con experiencia operando producción a escala.",
+        "AWS en profundidad: cómputo, IAM, multicuenta y redes (VPC, conectividad privada).",
+        "Kubernetes en producción (EKS preferido) y bases de datos relacionales a escala (Aurora RDS con MySQL o Postgres).",
+        "Código y automatización con Go o Python, e IaC con Terraform o equivalente.",
+        "Guardia (on-call), respuesta a incidentes y pruebas de recuperación ante desastres. Título en Ciencias de la Computación."
+      ],
+      "stack": [
+        "AWS",
+        "Kubernetes",
+        "EKS",
+        "Aurora RDS",
+        "MySQL",
+        "PostgreSQL",
+        "Go",
+        "Python",
+        "Terraform",
+        "GitLab CI",
+        "Prometheus",
+        "Grafana",
+        "Loki",
+        "Tempo",
+        "SLO/SLI",
+        "Linux"
+      ],
+      "salaryPublished": true,
+      "salaryOverride": "US$ 12.500 – 20.800 al mes",
+      "salaryNote": "El campo de sueldo de LinkedIn vino vacío, pero la descripción publica un rango bruto de 12.500 a 20.800 USD al mes según ubicación y experiencia.",
+      "latam": {
+        "level": "explicit",
+        "evidence": "Título «Principal Infrastructure Engineer Latin America», ubicación «Latin America».",
+        "caveat": "El aviso no enumera países elegibles; la misma oferta aparece también por país (Argentina, Colombia, Brasil)."
+      },
+      "groupNote": "Sezzle LA publicó la misma descripción para toda Latinoamérica y para Argentina, Colombia y Brasil. Se muestra una sola ficha con el aviso regional como enlace principal.",
+      "alternates": [
+        {
+          "id": "4502059820",
+          "location": "Argentina",
+          "note": "Misma oferta; publicación para Argentina.",
+          "url": "https://ar.linkedin.com/jobs/view/principal-infrastructure-engineer%0Aargentina-remote-at-sezzle-la-4502059820",
+          "postedDate": "2026-12-18",
+          "postedAgoEs": "hace 5 días",
+          "sourceTitle": "Principal Infrastructure Engineer Argentina, Remote",
+          "linkLabel": "Ver publicación para Argentina"
+        },
+        {
+          "id": "4502057876",
+          "location": "Bogotá, Colombia",
+          "note": "Misma oferta; publicación para Colombia.",
+          "url": "https://co.linkedin.com/jobs/view/principal-infrastructure-engineer%0Abogota-colombia-at-sezzle-la-4502057876",
+          "postedDate": "2026-12-18",
+          "postedAgoEs": "hace 5 días",
+          "sourceTitle": "Principal Infrastructure Engineer Bogota, Colombia",
+          "linkLabel": "Ver publicación para Bogotá"
+        },
+        {
+          "id": "4502067545",
+          "location": "Brasil",
+          "note": "Misma oferta; publicación para Brasil.",
+          "url": "https://br.linkedin.com/jobs/view/principal-infrastructure-engineer%0Abrazil-remote-at-sezzle-la-4502067545",
+          "postedDate": "2026-12-18",
+          "postedAgoEs": "hace 5 días",
+          "sourceTitle": "Principal Infrastructure Engineer Brazil, Remote",
+          "linkLabel": "Ver publicación para Brasil"
+        }
+      ],
+      "sourceTitle": "Principal Infrastructure Engineer Latin America",
+      "url": "https://www.linkedin.com/jobs/view/principal-infrastructure-engineer%0Alatin-america-at-sezzle-la-4503733514",
+      "postedDate": "2026-12-17",
+      "postedDateLabel": "17 dic 2026",
+      "postedDateShort": "17 dic",
+      "postedTimeAgo": "5 days ago",
+      "postedAgoEs": "hace 5 días",
+      "hoursAgo": 120,
+      "salary": "US$ 12.500 – 20.800 al mes",
+      "sourceLocation": "Latin America"
+    },
+    {
+      "id": "4503054924",
+      "scope": "latam",
+      "title": "Site Reliability Engineer – LatAm",
+      "company": "Sporty Group",
+      "location": "Remoto · LatAm (publicado para Brasil)",
+      "category": "SRE",
+      "modality": "Remoto",
+      "modalityDetail": "Empresa «remote first»; horario base 10:00 a 15:00 en tu zona horaria.",
+      "experience": "4+ años",
+      "contract": "Tiempo completo",
+      "contractDetail": "LinkedIn lo clasifica como «Internship», pero el texto pide 4+ años y guardia entre semana.",
+      "summary": "Mejora la estabilidad y eficiencia de la plataforma Kubernetes con GitOps, mantiene la observabilidad (métricas, logs, trazas y RUM), asume la guardia entre semana, define SLIs y SLOs y prepara el despliegue a nuevos países.",
+      "requirements": [
+        "4+ años en DevOps, SRE o ingeniería de plataforma; debe residir en Latinoamérica.",
+        "AWS y Kubernetes (EKS), con GitOps (Argo CD, Helm) e IaC con Terraform.",
+        "Scripting con Bash, Python o Go.",
+        "Observabilidad con Prometheus, Loki, Tempo, OpenTelemetry y Grafana; definición de SLIs y SLOs.",
+        "Guardia, respuesta a incidentes y postmortems; redes TCP/IP y HTTP; inglés fluido."
+      ],
+      "stack": [
+        "AWS",
+        "EKS",
+        "Kubernetes",
+        "Argo CD",
+        "Helm",
+        "Terraform",
+        "Python",
+        "Bash",
+        "Go",
+        "Prometheus",
+        "Grafana",
+        "Loki",
+        "Tempo",
+        "OpenTelemetry",
+        "SLO/SLI",
+        "Cilium"
+      ],
+      "salaryNote": "Sin monto. Menciona «a competitive salary» más bonos trimestrales por desempeño.",
+      "latam": {
+        "level": "explicit",
+        "evidence": "«Must be based in LatAm with strong English communication skills». El título incluye «LatAm».",
+        "caveat": "LinkedIn lo muestra con ubicación Brasil; el texto pide residir en Latinoamérica, sin nombrar países."
+      },
+      "sourceTitle": "Site Reliability Engineer - LatAM",
+      "url": "https://br.linkedin.com/jobs/view/site-reliability-engineer-latam-at-sporty-group-4503054924",
+      "postedDate": "2026-12-16",
+      "postedDateLabel": "16 dic 2026",
+      "postedDateShort": "16 dic",
+      "postedTimeAgo": "6 days ago",
+      "postedAgoEs": "hace 6 días",
+      "hoursAgo": 144,
+      "salaryPublished": false,
+      "salary": "No especificado",
+      "sourceLocation": "Brazil",
+      "alternates": []
     }
   ]
 }

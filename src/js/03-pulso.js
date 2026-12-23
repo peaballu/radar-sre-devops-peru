@@ -53,7 +53,7 @@
         '<header class="page-head">' +
           '<div class="page-head-text">' +
             '<h1 id="pulso-heading" tabindex="-1">Pulso semanal</h1>' +
-            '<p class="page-sub">Cómo se repartieron las ' + total + ' vacantes del corte por fecha de publicación, modalidad y familia de rol. Todos los porcentajes se calculan sobre esas ' + total + ' fichas.</p>' +
+            '<p class="page-sub">Cómo se repartieron las ' + total + ' vacantes del corte por fecha de publicación, modalidad y familia de rol. Todos los porcentajes se calculan sobre esas ' + total + ' fichas. Este análisis cubre solo el corte de Perú; las ' + latamJobs.length + ' vacantes del extranjero con remoto LATAM están en Vacantes.</p>' +
           '</div>' +
           '<div class="page-actions">' +
             '<a class="btn btn-secondary btn-icon-mobile" href="#/vacantes" aria-label="Ver las ' + total + ' vacantes" title="Ver vacantes">' + icon('file') + '<span class="btn-label">Ver vacantes</span></a>' +
