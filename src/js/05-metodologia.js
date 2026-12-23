@@ -36,11 +36,11 @@
     const lm = meta.latam;
     const lf = lm.funnel;
     const latamSteps = [
-      { count: lf.results, name: 'Resultados devueltos', note: lm.queries.length + ' consultas de hasta 50 resultados, con ubicación «Latin America» o «Worldwide», filtro remoto y los últimos 7 días.' },
+      { count: lf.results, name: 'Resultados devueltos', note: lm.queries.length + ' consultas de hasta 50 resultados, con ubicación «Latin America» o «Worldwide», filtro remoto y ventana de 7 o de 30 días según la consulta.' },
       { count: lf.unique, name: 'Avisos únicos', note: 'El mismo ID se cuenta una vez aunque aparezca en varias búsquedas.' },
       { count: lf.reviewed, name: 'Avisos revisados a texto completo', note: 'Los que sugerían remoto, LATAM o «desde cualquier lugar», o que estaban publicados para un país latinoamericano.' },
       { count: lf.relevantPostings, name: 'Avisos que admiten remoto desde LATAM', note: lf.explicit + ' fichas con mención expresa de LatAm y ' + lf.anywhere + ' con remoto «desde cualquier lugar».' },
-      { count: lf.roles, name: 'Vacantes finales curadas', note: lf.groupedPostings + ' avisos alternos agrupados en sus fichas (BairesDev, FullStack y Sezzle repiten el mismo puesto por país).' }
+      { count: lf.roles, name: 'Vacantes finales curadas', note: lf.groupedPostings + ' avisos alternos agrupados en sus fichas (BairesDev, FullStack, Sezzle, Bluelight y Skydropx repiten el mismo puesto por país).' }
     ];
     const latamFunnelHTML = latamSteps.map((step) => {
       const pct = Math.max(1, Math.round((step.count / latamSteps[0].count) * 100));
@@ -54,13 +54,14 @@
       '</li>';
     }).join('');
     const latamQueryRows = lm.queries.map((query) =>
-      '<tr><td>' + esc(query.q) + '</td><td>' + esc(query.location) + '</td><td class="num">' + query.count + '</td><td><code class="code-id">' + esc(query.runId) + '</code></td><td><code class="code-id">' + esc(query.datasetId) + '</code></td></tr>'
+      '<tr><td>' + esc(query.q) + '</td><td>' + esc(query.location) + ' · ' + esc(query.window) + '</td><td class="num">' + query.count + '</td><td><code class="code-id">' + esc(query.runId) + '</code></td><td><code class="code-id">' + esc(query.datasetId) + '</code></td></tr>'
     ).join('');
     const latamRules = [
       { title: 'Qué cuenta como «acepta LATAM»', text: 'El texto del aviso dice de forma expresa «LatAm» o «Latin America», o declara trabajo remoto «desde cualquier lugar», y no limita la postulación a residentes de un solo país distinto de Perú. Cada ficha muestra la frase que sostiene esa lectura.' },
       { title: 'Qué se descartó', text: lm.excludedReasons.join(' ') },
       { title: 'Lo que no se puede confirmar', text: 'Un aviso que acepta remoto desde LATAM no garantiza que contraten en Perú: puede exigir autorización de trabajo en el país del aviso (FullStack) o no enumerar los países elegibles (Sezzle). Confirma con la empresa antes de postular.' },
-      { title: 'Sueldo', text: 'El campo de sueldo de LinkedIn vino vacío en los ' + lf.relevantPostings + ' avisos. Sezzle publica un rango en el texto (' + 'US$ 12.500 a 20.800 al mes) y se registra como sueldo publicado; el resto queda como «No especificado».' }
+      { title: 'Sueldo', text: 'El campo de sueldo de LinkedIn vino vacío en los ' + lf.relevantPostings + ' avisos. ' + lf.salaryPublished + ' fichas publican un monto en el texto (Sezzle, Tecla y AllianceIT) y se registran como sueldo publicado; el resto queda como «No especificado».' },
+      { title: 'Ventana de fechas', text: 'Las primeras siete consultas usaron los últimos 7 días, igual que el corte de Perú. Las seis siguientes ampliaron la ventana a 30 días, y por eso hay fichas publicadas entre el 26 de noviembre y el 23 de diciembre. La fecha de cada aviso se muestra en su ficha.' }
     ];
     const latamRulesHTML = latamRules.map((rule) =>
       '<div class="rule"><h3>' + esc(rule.title) + '</h3><p>' + esc(rule.text) + '</p></div>'
@@ -132,7 +133,7 @@
               '<div class="table-scroll">' +
                 '<table class="data-table">' +
                   '<caption class="sr-only">Consultas del corte LATAM con ubicación, resultados y identificadores</caption>' +
-                  '<thead><tr><th scope="col">Consulta</th><th scope="col">Ubicación</th><th scope="col" class="num">Avisos devueltos</th><th scope="col">Run ID</th><th scope="col">Dataset ID</th></tr></thead>' +
+                  '<thead><tr><th scope="col">Consulta</th><th scope="col">Ubicación y ventana</th><th scope="col" class="num">Avisos devueltos</th><th scope="col">Run ID</th><th scope="col">Dataset ID</th></tr></thead>' +
                   '<tbody>' + latamQueryRows + '</tbody>' +
                 '</table>' +
               '</div>' +

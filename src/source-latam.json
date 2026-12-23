@@ -1,16 +1,17 @@
 {
-  "fetchedAt": "2026-12-23T05:09:16.356Z",
+  "fetchedAt": "2026-12-23T15:03:30.348Z",
   "sourceActor": "valig/linkedin-jobs-scraper",
   "totals": {
-    "rows": 350,
-    "uniqueIds": 262,
-    "reviewed": 42,
-    "relevantPostings": 15
+    "rows": 800,
+    "uniqueIds": 499,
+    "reviewed": 87,
+    "relevantPostings": 48
   },
   "queries": [
     {
       "q": "DevOps",
       "location": "Latin America",
+      "window": "7 días",
       "count": 50,
       "runId": "7Acrbk2z8UmcMKgPv",
       "datasetId": "pYw9bK3HsqvCGa7jC"
@@ -18,6 +19,7 @@
     {
       "q": "SRE",
       "location": "Latin America",
+      "window": "7 días",
       "count": 50,
       "runId": "IdFlXG99y5iGKqexM",
       "datasetId": "l7QTvOZn8h7OVhAEk"
@@ -25,6 +27,7 @@
     {
       "q": "Site Reliability Engineer",
       "location": "Latin America",
+      "window": "7 días",
       "count": 50,
       "runId": "PjjVYJfeAbOjvPFCu",
       "datasetId": "fPityiSb6bSgdIGdd"
@@ -32,6 +35,7 @@
     {
       "q": "DevOps Engineer LATAM remote",
       "location": "Worldwide",
+      "window": "7 días",
       "count": 50,
       "runId": "wBnIRAcNZ6glqhEgT",
       "datasetId": "HQybqWgAplWs2h7T1"
@@ -39,6 +43,7 @@
     {
       "q": "Site Reliability Engineer LATAM remote",
       "location": "Worldwide",
+      "window": "7 días",
       "count": 50,
       "runId": "Xzskt8hl4EyAA1zZ1",
       "datasetId": "gvxlKhigDuECLLzhh"
@@ -46,6 +51,7 @@
     {
       "q": "Platform Engineer Latin America",
       "location": "Worldwide",
+      "window": "7 días",
       "count": 50,
       "runId": "GarMg07iwyhRSyeUU",
       "datasetId": "cegqTBhFwFD0d5fyl"
@@ -53,9 +59,58 @@
     {
       "q": "DevOps",
       "location": "Worldwide",
+      "window": "7 días",
       "count": 50,
       "runId": "TxgWg4NYcYVEwfvkc",
       "datasetId": "9IUrZedNKIQijz67U"
+    },
+    {
+      "q": "DevOps",
+      "location": "Latin America",
+      "window": "30 días",
+      "count": 100,
+      "runId": "F3dQYsBfU1vBTm3pY",
+      "datasetId": "V7q1p48zqpCgPYW7w"
+    },
+    {
+      "q": "SRE",
+      "location": "Latin America",
+      "window": "30 días",
+      "count": 100,
+      "runId": "JdEhEPt0z22BDOi72",
+      "datasetId": "2KE5ndTpcwmuVkOfX"
+    },
+    {
+      "q": "Site Reliability Engineer",
+      "location": "Latin America",
+      "window": "30 días",
+      "count": 100,
+      "runId": "ya4Jsr8vYbeaqPDFA",
+      "datasetId": "WsOyvArpnfVfohqLe"
+    },
+    {
+      "q": "DevOps Engineer LATAM remote",
+      "location": "Worldwide",
+      "window": "30 días",
+      "count": 50,
+      "runId": "nlx5VQ6HcnGca4Qbu",
+      "datasetId": "e9Fp7tFJnciZuBxJ7"
+    },
+    {
+      "q": "Site Reliability Engineer LATAM remote",
+      "location": "Worldwide",
+      "window": "30 días",
+      "count": 50,
+      "runId": "VgUKMrbb21ww4rR1X",
+      "datasetId": "goSxIXJmveouhRuAG"
+    },
+    {
+      "q": "Platform Engineer Latin America",
+      "location": "Worldwide",
+      "window": "30 días",
+      "count": 50,
+      "runId": "TRZSZITz80RBFXpS5",
+      "datasetId": "xV3SoHsPWYy7zhfIG"
     }
   ],
   "postings": {
@@ -189,6 +244,19 @@
       "contractType": "Full-time",
       "applyType": "EXTERNAL"
     },
+    "4407584790": {
+      "id": "4407584790",
+      "title": "Agentic AWS DevOps Engineer - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Belo Horizonte, Minas Gerais, Brazil",
+      "postedDate": "2026-12-19",
+      "postedTimeAgo": "4 days ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/agentic-aws-devops-engineer-remote-latin-america-at-fullstack-4407584790",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
     "4503733514": {
       "id": "4503733514",
       "title": "Principal Infrastructure Engineer Latin America",
@@ -252,6 +320,422 @@
       "url": "https://br.linkedin.com/jobs/view/site-reliability-engineer-latam-at-sporty-group-4503054924",
       "experienceLevel": "Not Applicable",
       "contractType": "Internship",
+      "applyType": "EXTERNAL"
+    },
+    "4501287595": {
+      "id": "4501287595",
+      "title": "DevOps Engineer",
+      "company": "Improving South America",
+      "location": "Latin America",
+      "postedDate": "2026-12-14",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/devops-engineer-at-improving-south-america-4501287595",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4504530821": {
+      "id": "4504530821",
+      "title": "DevOps Engineer - Latin America, Remote",
+      "company": "Bluelight",
+      "location": "Belo Horizonte, Minas Gerais, Brazil",
+      "postedDate": "2026-12-11",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/devops-engineer-latin-america-remote-at-bluelight-4504530821",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4504530815": {
+      "id": "4504530815",
+      "title": "DevOps Engineer - Latin America, Remote",
+      "company": "Bluelight",
+      "location": "Manaus, Amazonas, Brazil",
+      "postedDate": "2026-12-11",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/devops-engineer-latin-america-remote-at-bluelight-4504530815",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4504536506": {
+      "id": "4504536506",
+      "title": "DevOps Engineer - Remote, Latin America",
+      "company": "Bluelight",
+      "location": "Manaus, Amazonas, Brazil",
+      "postedDate": "2026-12-01",
+      "postedTimeAgo": "3 weeks ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/devops-engineer-remote-latin-america-at-bluelight-4504536506",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4504542283": {
+      "id": "4504542283",
+      "title": "DevOps Engineer - Latin America, Remote",
+      "company": "Bluelight",
+      "location": "León, León, Nicaragua",
+      "postedDate": "2026-12-11",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://ni.linkedin.com/jobs/view/devops-engineer-latin-america-remote-at-bluelight-4504542283",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4358371813": {
+      "id": "4358371813",
+      "title": "Weekend Site Reliability Engineer",
+      "company": "Sporty Group",
+      "location": "Latin America",
+      "postedDate": "2026-12-10",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/weekend-site-reliability-engineer-at-sporty-group-4358371813",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Internship",
+      "applyType": "EXTERNAL"
+    },
+    "4468305330": {
+      "id": "4468305330",
+      "title": "DevOps Engineer (AWS) - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Iquitos, Loreto, Peru",
+      "postedDate": "2026-12-13",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://pe.linkedin.com/jobs/view/devops-engineer-aws-remote-latin-america-at-fullstack-4468305330",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4468321009": {
+      "id": "4468321009",
+      "title": "DevOps Engineer (AWS) - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Chimbote, Ancash, Peru",
+      "postedDate": "2026-12-11",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://pe.linkedin.com/jobs/view/devops-engineer-aws-remote-latin-america-at-fullstack-4468321009",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4468317026": {
+      "id": "4468317026",
+      "title": "DevOps Engineer (AWS) - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Ica, Ica, Peru",
+      "postedDate": "2026-12-12",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://pe.linkedin.com/jobs/view/devops-engineer-aws-remote-latin-america-at-fullstack-4468317026",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4468301996": {
+      "id": "4468301996",
+      "title": "DevOps Engineer (AWS) - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Machala, El Oro, Ecuador",
+      "postedDate": "2026-12-10",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://ec.linkedin.com/jobs/view/devops-engineer-aws-remote-latin-america-at-fullstack-4468301996",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4468300983": {
+      "id": "4468300983",
+      "title": "DevOps Engineer (AWS) - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Cochabamba, Cochabamba, Bolivia",
+      "postedDate": "2026-12-11",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://bo.linkedin.com/jobs/view/devops-engineer-aws-remote-latin-america-at-fullstack-4468300983",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4468317024": {
+      "id": "4468317024",
+      "title": "DevOps Engineer (AWS) - Remote - Latin America",
+      "company": "FullStack",
+      "location": "El Alto, La Paz, Bolivia",
+      "postedDate": "2026-12-12",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://bo.linkedin.com/jobs/view/devops-engineer-aws-remote-latin-america-at-fullstack-4468317024",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4468317022": {
+      "id": "4468317022",
+      "title": "DevOps Engineer (AWS) - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Manaus, Amazonas, Brazil",
+      "postedDate": "2026-12-12",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/devops-engineer-aws-remote-latin-america-at-fullstack-4468317022",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4467900415": {
+      "id": "4467900415",
+      "title": "DevOps Engineer (Data Services & Linux) - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Manaus, Amazonas, Brazil",
+      "postedDate": "2026-12-10",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/devops-engineer-data-services-linux-remote-latin-america-at-fullstack-4467900415",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4495542554": {
+      "id": "4495542554",
+      "title": "Platform Engineer",
+      "company": "Tecla",
+      "location": "Latin America",
+      "postedDate": "2026-11-26",
+      "postedTimeAgo": "3 weeks ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/platform-engineer-at-tecla-4495542554",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EASY_APPLY"
+    },
+    "4495807953": {
+      "id": "4495807953",
+      "title": "Staff Platform Engineer AWS / AI-Native",
+      "company": "Coderland",
+      "location": "Latin America",
+      "postedDate": "2026-11-27",
+      "postedTimeAgo": "3 weeks ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/staff-platform-engineer-aws-ai-native-at-coderland-4495807953",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4501801823": {
+      "id": "4501801823",
+      "title": "Principal Platform Engineer",
+      "company": "AllianceIT Inc",
+      "location": "Latin America",
+      "postedDate": "2026-12-15",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/principal-platform-engineer-at-allianceit-inc-4501801823",
+      "experienceLevel": "Mid-Senior level",
+      "contractType": "Contract",
+      "applyType": "EASY_APPLY"
+    },
+    "4496583291": {
+      "id": "4496583291",
+      "title": "DevOps Engineer",
+      "company": "Skydropx LATAM",
+      "location": "Peru",
+      "postedDate": "2026-12-01",
+      "postedTimeAgo": "3 weeks ago",
+      "salary": "",
+      "url": "https://pe.linkedin.com/jobs/view/devops-engineer-at-skydropx-latam-4496583291",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4498101498": {
+      "id": "4498101498",
+      "title": "DevOps Engineer",
+      "company": "Skydropx LATAM",
+      "location": "Colombia",
+      "postedDate": "2026-12-03",
+      "postedTimeAgo": "2 weeks ago",
+      "salary": "",
+      "url": "https://co.linkedin.com/jobs/view/devops-engineer-at-skydropx-latam-4498101498",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4496579508": {
+      "id": "4496579508",
+      "title": "DevOps Engineer",
+      "company": "Skydropx LATAM",
+      "location": "Venezuela",
+      "postedDate": "2026-12-01",
+      "postedTimeAgo": "3 weeks ago",
+      "salary": "",
+      "url": "https://ve.linkedin.com/jobs/view/devops-engineer-at-skydropx-latam-4496579508",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4476690527": {
+      "id": "4476690527",
+      "title": "DevOps Engineer (100% Worldwide)",
+      "company": "Tether.io",
+      "location": "EMEA",
+      "postedDate": "2026-12-10",
+      "postedTimeAgo": "1 week ago",
+      "salary": "",
+      "url": "https://www.linkedin.com/jobs/view/devops-engineer-100%25-worldwide-at-tether-io-4476690527",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4505499072": {
+      "id": "4505499072",
+      "title": "Platform Engineer (Kubernetes) - Remote Work | REF#297087",
+      "company": "BairesDev",
+      "location": "Santiago Metropolitan Region, Chile",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "2 hours ago",
+      "salary": "",
+      "url": "https://cl.linkedin.com/jobs/view/platform-engineer-kubernetes-remote-work-ref%23297087-at-bairesdev-4505499072",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4505492617": {
+      "id": "4505492617",
+      "title": "Senior DevOps/SRE Engineer - Remote Work | REF#304494",
+      "company": "BairesDev",
+      "location": "Santiago Metropolitan Region, Chile",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "12 hours ago",
+      "salary": "",
+      "url": "https://cl.linkedin.com/jobs/view/senior-devops-sre-engineer-remote-work-ref%23304494-at-bairesdev-4505492617",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4497018278": {
+      "id": "4497018278",
+      "title": "Senior DevOps/SRE Engineer - Remote Work | REF#311419",
+      "company": "BairesDev",
+      "location": "Greater Rio de Janeiro",
+      "postedDate": "2026-12-01",
+      "postedTimeAgo": "3 weeks ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/senior-devops-sre-engineer-remote-work-ref%23311419-at-bairesdev-4497018278",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4487013561": {
+      "id": "4487013561",
+      "title": "Kubernetes Platform Engineer - Remote Work | REF#308524",
+      "company": "BairesDev",
+      "location": "Paraguay",
+      "postedDate": "2026-12-01",
+      "postedTimeAgo": "3 weeks ago",
+      "salary": "",
+      "url": "https://py.linkedin.com/jobs/view/kubernetes-platform-engineer-remote-work-ref%23308524-at-bairesdev-4487013561",
+      "experienceLevel": "Associate",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4505487728": {
+      "id": "4505487728",
+      "title": "CI/CD Engineer (Kubernetes) - Remote work | REF#309056",
+      "company": "BairesDev",
+      "location": "Recife, Pernambuco, Brazil",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "15 hours ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/ci-cd-engineer-kubernetes-remote-work-ref%23309056-at-bairesdev-4505487728",
+      "experienceLevel": "Entry level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4497004824": {
+      "id": "4497004824",
+      "title": "DevOps Engineer (GCP) - Remote Work | REF#311518",
+      "company": "BairesDev",
+      "location": "Greater Rio de Janeiro",
+      "postedDate": "2026-12-01",
+      "postedTimeAgo": "3 weeks ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/devops-engineer-gcp-remote-work-ref%23311518-at-bairesdev-4497004824",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4487012641": {
+      "id": "4487012641",
+      "title": "Senior Site Reliability Engineer (SRE) - Remote work | REF#309044",
+      "company": "BairesDev",
+      "location": "São Paulo, São Paulo, Brazil",
+      "postedDate": "2026-12-09",
+      "postedTimeAgo": "2 weeks ago",
+      "salary": "",
+      "url": "https://br.linkedin.com/jobs/view/senior-site-reliability-engineer-sre-remote-work-ref%23309044-at-bairesdev-4487012641",
+      "experienceLevel": "Entry level",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4487023510": {
+      "id": "4487023510",
+      "title": "Staff DevOps Engineer - Remote Work | REF#308038",
+      "company": "BairesDev",
+      "location": "Peru",
+      "postedDate": "2026-12-23",
+      "postedTimeAgo": "12 hours ago",
+      "salary": "",
+      "url": "https://pe.linkedin.com/jobs/view/staff-devops-engineer-remote-work-ref%23308038-at-bairesdev-4487023510",
+      "experienceLevel": "Director",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4487011617": {
+      "id": "4487011617",
+      "title": "Staff DevOps Engineer - Remote Work | REF#308037",
+      "company": "BairesDev",
+      "location": "Nuevo León, Mexico",
+      "postedDate": "2026-12-23",
+      "postedTimeAgo": "12 hours ago",
+      "salary": "",
+      "url": "https://mx.linkedin.com/jobs/view/staff-devops-engineer-remote-work-ref%23308037-at-bairesdev-4487011617",
+      "experienceLevel": "Director",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4505488818": {
+      "id": "4505488818",
+      "title": "Mid-Level Cloud Engineer (GCP, Terraform) - Remote Work | REF#313439",
+      "company": "BairesDev",
+      "location": "La Paz, La Paz, Bolivia",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "15 hours ago",
+      "salary": "",
+      "url": "https://bo.linkedin.com/jobs/view/mid-level-cloud-engineer-gcp-terraform-remote-work-ref%23313439-at-bairesdev-4505488818",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
+      "applyType": "EXTERNAL"
+    },
+    "4505493644": {
+      "id": "4505493644",
+      "title": "Mid-Level Cloud Engineer (GCP, Terraform) - Remote Work | REF#313425",
+      "company": "BairesDev",
+      "location": "Bolivia",
+      "postedDate": "2026-12-22",
+      "postedTimeAgo": "15 hours ago",
+      "salary": "",
+      "url": "https://bo.linkedin.com/jobs/view/mid-level-cloud-engineer-gcp-terraform-remote-work-ref%23313425-at-bairesdev-4505493644",
+      "experienceLevel": "Not Applicable",
+      "contractType": "Full-time",
       "applyType": "EXTERNAL"
     }
   }

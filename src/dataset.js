@@ -11,12 +11,12 @@ const QUERIES = [
 
 const TAG_GROUPS = [
   { name: "Nube", tags: ["AWS", "Azure", "Google Cloud", "Cloud"] },
-  { name: "Contenedores y sistemas", tags: ["Kubernetes", "OpenShift", "Docker", "EKS", "AKS", "Linux", "Windows Server", "Cilium"] },
-  { name: "Infraestructura como código", tags: ["Terraform", "Bicep", "ARM templates", "CloudFormation", "AWS CDK", "Pulumi", "Ansible", "Salt", "Helm", "Kustomize", "IaC"] },
-  { name: "Entrega y operación", tags: ["CI/CD", "Azure DevOps", "GitHub Actions", "GitLab CI", "Jenkins", "FluxCD", "Git", "GitHub", "Jira", "ServiceNow", "APIOps", "Argo CD"] },
-  { name: "Observabilidad y fiabilidad", tags: ["Prometheus", "Grafana", "Datadog", "OpenTelemetry", "Dynatrace", "Splunk", "New Relic", "Azure Monitor", "Application Insights", "Log Analytics (KQL)", "CloudWatch", "Loki", "Tempo", "SLO/SLI"] },
-  { name: "Lenguajes y scripting", tags: ["Python", "Bash", "PowerShell", "TypeScript", "Go", "SQL"] },
-  { name: "Datos, ML e IA", tags: ["PostgreSQL", "MySQL", "Aurora RDS", "BigQuery", "SQL Server", "MongoDB Atlas", "Databricks", "Apache Spark", "MLflow", "Kubeflow", "DBT", "FastAPI", "SageMaker", "Vertex AI", "Azure ML", "MLOps", "AIOps", "Cursor", "Claude Code", "Copilot"] },
+  { name: "Contenedores y sistemas", tags: ["Kubernetes", "OpenShift", "Docker", "EKS", "AKS", "Linux", "Windows Server", "Cilium", "GKE"] },
+  { name: "Infraestructura como código", tags: ["Terraform", "Bicep", "ARM templates", "CloudFormation", "AWS CDK", "Pulumi", "Ansible", "Puppet", "Chef", "Salt", "Helm", "Kustomize", "IaC"] },
+  { name: "Entrega y operación", tags: ["CI/CD", "Azure DevOps", "GitHub Actions", "GitLab CI", "Jenkins", "FluxCD", "Git", "GitHub", "Jira", "ServiceNow", "APIOps", "Argo CD", "Cloud Build", "Artifactory"] },
+  { name: "Observabilidad y fiabilidad", tags: ["Prometheus", "Grafana", "Datadog", "OpenTelemetry", "Dynatrace", "Splunk", "New Relic", "Azure Monitor", "Application Insights", "Log Analytics (KQL)", "CloudWatch", "Loki", "Tempo", "Stackdriver", "SLO/SLI"] },
+  { name: "Lenguajes y scripting", tags: ["Python", "Bash", "PowerShell", "TypeScript", "Go", "Java", "SQL"] },
+  { name: "Datos, ML e IA", tags: ["PostgreSQL", "MySQL", "Aurora RDS", "BigQuery", "Kafka", "SQL Server", "MongoDB Atlas", "Databricks", "Apache Spark", "MLflow", "Kubeflow", "DBT", "FastAPI", "SageMaker", "Vertex AI", "Azure ML", "MLOps", "AIOps", "Cursor", "Claude Code", "Copilot"] },
   { name: "Seguridad e identidad", tags: ["SAST", "SCA", "DAST", "OWASP", "SonarQube", "Kiuwan", "GitHub Advanced Security", "Entra ID", "IAM"] },
   { name: "Certificaciones", tags: ["AZ-400"] }
 ];
@@ -770,12 +770,18 @@ const LATAM_REVIEW = {
   // Avisos con texto completo leído para decidir elegibilidad (ver tools/make-latam-source.cjs).
   excludedReasons: [
     "Remoto solo para residentes de un país (KnowBe4 y Intelex en Brasil, SII Group en Chile, Kake por país, FullStack Colombia).",
-    "Remoto condicionado a «jurisdicciones aprobadas» sin listarlas (Chainlink Labs).",
+    "Remoto condicionado a «jurisdicciones aprobadas» sin listarlas (Chainlink Labs) o a vivir en ciudades concretas (Félix).",
+    "Avisos con ubicación latinoamericana sin una mención clara de la modalidad remota (Veritas Automata) o sin enumerar países elegibles (Devlane, Softtek).",
     "Modalidad presencial o híbrida, o puesto que no es de SRE, DevOps o plataforma.",
     "Coforge Brasil: el mismo puesto ya está en la ficha de Coforge del corte Perú."
   ]
 };
 
-module.exports = { QUERIES, TAG_GROUPS, JOBS, LATAM_JOBS, LATAM_REVIEW };
+const { LATAM_JOBS_EXTRA, LATAM_ALTERNATES_FOR_EXISTING } = require('./dataset-latam-extra.js');
+for (const job of LATAM_JOBS) {
+  if (LATAM_ALTERNATES_FOR_EXISTING[job.id]) job.alternates = (job.alternates || []).concat(LATAM_ALTERNATES_FOR_EXISTING[job.id]);
+}
+
+module.exports = { QUERIES, TAG_GROUPS, JOBS, LATAM_JOBS: LATAM_JOBS.concat(LATAM_JOBS_EXTRA), LATAM_REVIEW };
 
 
