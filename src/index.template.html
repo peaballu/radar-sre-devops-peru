@@ -95,7 +95,7 @@
           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 16.2h12"/></svg>
           <span>Descargar CSV</span>
         </button>
-        <p class="side-scope">LinkedIn Perú y remoto LATAM<br>Últimos 7 días · sin actualización automática</p>
+        <p class="side-scope">LinkedIn Perú y remoto LATAM<br><span data-bind="windowShort">Últimos 7 días</span> · actualización manual</p>
       </div>
     </aside>
 
@@ -104,7 +104,7 @@
         <span class="scope-dot"></span>
         <span>LinkedIn Perú y remoto LATAM</span>
         <span class="scope-sep">·</span>
-        <span>últimos 7 días</span>
+        <span data-bind="windowShort">últimos 7 días</span>
       </div>
 
       <button type="button" class="icon-btn mobile-menu-btn" id="menu-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">
@@ -161,6 +161,103 @@
       </noscript>
     </main>
   </div>
+
+  <dialog class="refresh-dialog" id="refresh-modal" aria-labelledby="refresh-modal-title">
+    <div class="refresh-dialog-inner">
+      <div class="refresh-head">
+        <div>
+          <h2 id="refresh-modal-title">Actualizar ofertas en tiempo real</h2>
+          <p class="refresh-sub">Ejecuta el workflow de GitHub Actions con Apify (<code class="code-id">valig/linkedin-jobs-scraper</code>) y republica los datos en GitHub Pages.</p>
+        </div>
+        <button type="button" class="icon-btn refresh-close" id="refresh-close" aria-label="Cerrar ventana">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+
+      <form class="refresh-form" id="refresh-form" novalidate>
+        <fieldset class="refresh-fieldset">
+          <legend class="field-label">Alcance geográfico</legend>
+          <div class="refresh-segmented" role="radiogroup" aria-label="Alcance geográfico">
+            <label class="seg-opt">
+              <input type="radio" name="refresh-scope" value="ambos" checked>
+              <span>Perú + LATAM</span>
+            </label>
+            <label class="seg-opt">
+              <input type="radio" name="refresh-scope" value="peru">
+              <span>Solo Perú</span>
+            </label>
+            <label class="seg-opt">
+              <input type="radio" name="refresh-scope" value="latam">
+              <span>Solo LATAM</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="refresh-row-2">
+          <label class="field">
+            <span class="field-label">Ventana de fechas</span>
+            <span class="select-wrap">
+              <select id="refresh-days">
+                <option value="14" selected>Últimas 2 semanas (14 días)</option>
+                <option value="7">Últimos 7 días</option>
+                <option value="30">Últimos 30 días</option>
+              </select>
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label">Máx. por consulta</span>
+            <span class="select-wrap">
+              <select id="refresh-limit">
+                <option value="25">25 resultados</option>
+                <option value="50" selected>50 resultados</option>
+                <option value="100">100 resultados</option>
+              </select>
+            </span>
+          </label>
+        </div>
+
+        <div class="refresh-estimate" id="refresh-estimate" aria-live="polite">
+          <div>
+            <span class="est-label">Rango exacto (hora Perú)</span>
+            <strong class="est-val" id="refresh-range-label">—</strong>
+          </div>
+          <div class="est-right">
+            <span class="est-label" id="refresh-queries-label">9 consultas</span>
+            <strong class="est-val" id="refresh-cost-label">≈ US$ 0.19</strong>
+          </div>
+        </div>
+
+        <div class="refresh-token-box">
+          <div class="refresh-token-head">
+            <label class="field-label" for="refresh-gh-token">Token de GitHub (opcional, para disparar desde aquí)</label>
+            <button type="button" class="btn-text refresh-clear-token" id="refresh-clear-token" hidden>Borrar token</button>
+          </div>
+          <input type="password" id="refresh-gh-token" class="refresh-input" placeholder="github_pat_... (permiso Actions: Read and write)" autocomplete="off" spellcheck="false">
+          <div class="refresh-token-meta">
+            <label class="refresh-check">
+              <input type="checkbox" id="refresh-remember-token">
+              <span>Recordar solo en este navegador (localStorage)</span>
+            </label>
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Crear token fino</a>
+          </div>
+          <p class="refresh-hint">El token de Apify <strong>nunca</strong> se pide aquí: debe estar guardado en el repositorio como secret <code class="code-id">APIFY_TOKEN</code>.</p>
+        </div>
+
+        <div class="refresh-status" id="refresh-status" hidden aria-live="polite"></div>
+
+        <div class="refresh-actions">
+          <button type="submit" class="btn btn-primary" id="refresh-submit">
+            <svg class="refresh-btn-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.2 10a6.2 6.2 0 1 1-1.8-4.4M16.2 3.5v3.1h-3.1"/></svg>
+            <span id="refresh-submit-label">Actualizar ahora</span>
+          </button>
+          <a class="btn btn-secondary" id="refresh-actions-link" href="https://github.com/peaballu/radar-sre-devops-peru/actions/workflows/refresh-jobs.yml" target="_blank" rel="noopener noreferrer">
+            Abrir en GitHub Actions
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M11 4h5v5M16 4l-7 7M8.5 5.5H4.2v10.3h10.3V11.5"/></svg>
+          </a>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <div class="scrim" id="nav-scrim" hidden></div>
 

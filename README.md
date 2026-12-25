@@ -66,7 +66,18 @@ node build.js
 
 El build lee `src/dataset.js`, `src/source-meta.json`, la plantilla, los CSS/JS ordenados, las fuentes y `vendor/charts.js`; valida conteos, enlaces, etiquetas y totales; y reescribe `index.html`, `data.json` y `radar-sre-devops-peru.csv`.
 
-Para actualizar el corte hay que editar `src/dataset.js` (y, si se cambiara la muestra, `src/source-meta.json` y las aserciones de conteo de `build.js`). Los datos actuales son una instantánea cerrada; no se actualizan solos.
+Para actualizar el corte hay que editar `src/dataset.js` (y, si se cambiara la muestra, `src/source-meta.json` y las aserciones de conteo de `build.js`).
+
+## Actualizar ofertas en tiempo real (últimas 2 semanas)
+
+La página incluye el botón **Actualizar ofertas** (en **Vacantes** y en **Metodología**), conectado al workflow [`.github/workflows/refresh-jobs.yml`](.github/workflows/refresh-jobs.yml) y al script [`tools/refresh-jobs.cjs`](tools/refresh-jobs.cjs).
+
+1. **Configurar el secret (una sola vez):** en GitHub ve a *Settings → Secrets and variables → Actions → New repository secret* y crea `APIFY_TOKEN` con tu token de Apify. El token nunca se guarda en el repositorio ni se pide en el navegador.
+2. **Ejecutar desde GitHub Actions (sin token en el navegador):** abre el botón **Actualizar ofertas → Abrir en GitHub Actions**, elige el alcance (`ambos`, `peru`, `latam`), la ventana (`14` días por defecto = 2 semanas hasta hoy) y el máximo por consulta (`25`, `50` o `100`).
+3. **Ejecutar directo desde el botón en la web (opcional):** pega un *fine-grained Personal Access Token* de GitHub con permiso `Actions: Read and write` sobre este repositorio. El modal dispara `workflow_dispatch`, muestra el progreso en vivo y ofrece un enlace de recarga sin caché al terminar.
+4. **Qué actualiza el workflow:** genera `src/live-snapshot.json` (preservando la curaduría editorial de `src/dataset.js` para los IDs ya conocidos y extrayendo campos automáticamente para las ofertas nuevas), ejecuta `node build.js`, y publica `data.json`, `radar-sre-devops-peru.csv` e `index.html` en `main` para que GitHub Pages se actualice automáticamente.
+
+También puedes probar el script localmente sin gastar créditos de Apify usando `--from-dir <carpeta-con-json>`.
 
 ## Créditos
 

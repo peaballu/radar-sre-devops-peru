@@ -1,0 +1,85 @@
+name: Actualizar vacantes con Apify
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Alcance geográfico a actualizar
+        required: true
+        type: choice
+        default: ambos
+        options:
+          - ambos
+          - peru
+          - latam
+      days:
+        description: Ventana de días hacia atrás desde hoy (14 = 2 semanas)
+        required: true
+        type: choice
+        default: '14'
+        options:
+          - '14'
+          - '7'
+          - '30'
+      limit:
+        description: Máximo de resultados por consulta en Apify
+        required: true
+        type: choice
+        default: '50'
+        options:
+          - '50'
+          - '25'
+          - '100'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-jobs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Descargar de Apify y reconstruir el sitio
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verificar APIFY_TOKEN
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then
+            echo "::error::Falta el secret APIFY_TOKEN en Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Ejecutar consultas en Apify (últimos ${{ inputs.days }} días)
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          REFRESH_SCOPE: ${{ inputs.scope }}
+          REFRESH_DAYS: ${{ inputs.days }}
+          REFRESH_LIMIT: ${{ inputs.limit }}
+        run: node tools/refresh-jobs.cjs
+
+      - name: Reconstruir index.html, data.json y CSV
+        run: node build.js
+
+      - name: Publicar cambios en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/live-snapshot.json data.json index.html radar-sre-devops-peru.csv
+          if git diff --cached --quiet; then
+            echo "Sin cambios nuevos respecto al corte anterior."
+            exit 0
+          fi
+          git commit -m "chore(data): actualizar ofertas (${{ inputs.scope }}, ${{ inputs.days }}d)"
+          git push origin HEAD:main

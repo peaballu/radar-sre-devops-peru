@@ -210,6 +210,7 @@
       if (action === 'toggle') { toggleDetail(actionEl.dataset.id); return; }
       if (action === 'filter-tech') { applyTechFromRow(actionEl.dataset.tag); return; }
       if (action === 'stack-tag') { openTechFromStack(actionEl.dataset.tag); return; }
+      if (action === 'open-refresh') { openRefreshModal(actionEl); return; }
     }
     if (event.target.closest('#export-csv')) { exportFiltered(); return; }
     if (event.target.closest('#clear-filters') || event.target.closest('#empty-reset')) { resetFilters(); return; }
@@ -306,8 +307,30 @@
     if (state.route === 'pulso' || state.route === 'stack') renderRoute(state.route);
   });
 
+  function hydrateStaticBindings() {
+    const windowDays = (meta.live && meta.live.windowDays) || meta.windowDays || 7;
+    const windowLabel = meta.live
+      ? 'Del ' + meta.live.fromLabel + ' al ' + meta.live.toLabel
+      : 'Últimos ' + windowDays + ' días';
+    const values = {
+      roles: String(total),
+      companies: String(companyTotal),
+      salary: String(salaryPublishedTotal),
+      latamRoles: String(latamJobs.length),
+      localShort: meta.snapshot.localShort,
+      windowShort: windowLabel
+    };
+    document.querySelectorAll('[data-bind]').forEach((el) => {
+      const key = el.dataset.bind;
+      if (Object.prototype.hasOwnProperty.call(values, key)) {
+        el.textContent = values[key];
+      }
+    });
+  }
+
   // ---------- arranque ----------
   scrim.setAttribute('aria-hidden', 'true');
+  hydrateStaticBindings();
   const initialRoute = routeNameFromHash();
   state.route = initialRoute;
   canonicalHash(initialRoute);

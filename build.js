@@ -253,6 +253,7 @@ const payload = {
     actor: source.sourceActor,
     source: 'LinkedIn Perú',
     datePosted: 'r604800',
+    windowDays: 7,
     snapshot: {
       fetchedAt: source.fetchedAt,
       localDateLabel,
@@ -286,8 +287,132 @@ assert(payload.meta.funnel.roles === 22 && payload.meta.funnel.companies === 16,
 const allUsedTags = new Set([...jobs, ...latamJobs].flatMap((j) => j.stack));
 assert(allUsedTags.size === groupTags.length, 'hay etiquetas del grupo que no aparecen en las vacantes.');
 
+// ---------- overlay opcional: actualización en vivo (src/live-snapshot.json) ----------
+const liveSnapshotPath = path.join(ROOT, 'src', 'live-snapshot.json');
+function resolveAlternates(alternatesList, postingsMap) {
+  return (alternatesList || []).map((alt) => {
+    const altRaw = postingsMap[alt.id];
+    if (!altRaw) return alt.url ? alt : null;
+    const firstPlace = alt.location ? String(alt.location).split(',')[0].trim() : '';
+    return {
+      ...alt,
+      location: alt.location || altRaw.location,
+      url: altRaw.url,
+      postedDate: altRaw.postedDate,
+      postedAgoEs: timeAgoEs(altRaw.postedTimeAgo),
+      sourceTitle: altRaw.title,
+      linkLabel: firstPlace ? `Ver publicación para ${firstPlace}` : 'Ver aviso variante en LinkedIn'
+    };
+  }).filter(Boolean);
+}
+
+function hydrateLiveJob(rawJob, scope, postingsMap) {
+  const postedDate = String(rawJob.postedDate || '').slice(0, 10);
+  const postedTimeAgo = rawJob.postedTimeAgo || '';
+  const published = String(rawJob.rawSalary || rawJob.salary || '').trim();
+  const isNoSpec = !published || /^no especificado$/i.test(published);
+  const hasSalary = Boolean(rawJob.salaryPublished || !isNoSpec);
+  const salaryValue = rawJob.salaryOverride || (!isNoSpec ? published : 'No especificado');
+  return {
+    ...rawJob,
+    scope,
+    postedDate,
+    postedDateLabel: /^\d{4}-\d{2}-\d{2}$/.test(postedDate) ? formatDate(postedDate) : postedDate,
+    postedDateShort: /^\d{4}-\d{2}-\d{2}$/.test(postedDate) ? formatShort(postedDate) : postedDate,
+    postedTimeAgo,
+    postedAgoEs: timeAgoEs(postedTimeAgo),
+    hoursAgo: parseAgo(postedTimeAgo),
+    salaryPublished: hasSalary,
+    salary: salaryValue,
+    stack: (rawJob.stack || []).filter((tag) => groupTags.includes(tag)),
+    alternates: resolveAlternates(rawJob.alternates, postingsMap)
+  };
+}
+
+let finalJobs = jobs;
+let finalLatamJobs = latamJobs;
+if (fs.existsSync(liveSnapshotPath)) {
+  const live = JSON.parse(fs.readFileSync(liveSnapshotPath, 'utf8'));
+  const liveDate = new Date(live.fetchedAt);
+  const liveLocal = zonedParts(liveDate, -5);
+  const liveUtc = zonedParts(liveDate, 0);
+  const liveLocalDate = `${liveLocal.day} ${liveLocal.month} ${liveLocal.year}`;
+  const liveUtcDate = `${liveUtc.day} ${liveUtc.month} ${liveUtc.year}`;
+  const liveLocalShort = `${liveLocal.day} ${liveLocal.month} · ${liveLocal.time} PET`;
+
+  if (live.peru && Array.isArray(live.peru.jobs)) {
+    finalJobs = live.peru.jobs.map((j) => hydrateLiveJob(j, 'peru', source.postings));
+    const liveCompanies = new Set(finalJobs.map((j) => j.company));
+    const liveUniqueTags = [...new Set(finalJobs.flatMap((j) => j.stack))];
+    const liveTagAssignments = finalJobs.reduce((n, j) => n + j.stack.length, 0);
+    payload.meta.datePosted = live.datePosted || payload.meta.datePosted;
+    payload.meta.windowDays = live.windowDays || payload.meta.windowDays;
+    payload.meta.snapshot = {
+      fetchedAt: live.fetchedAt,
+      localDateLabel: liveLocalDate,
+      localFull: `${liveLocalDate} · ${liveLocal.time} PET`,
+      localShort: liveLocalShort,
+      utcFull: `${liveUtcDate} · ${liveUtc.time} UTC`
+    };
+    payload.meta.funnel = {
+      ...payload.meta.funnel,
+      results: live.peru.totals.rows,
+      unique: live.peru.totals.uniqueIds,
+      reviewed: live.peru.totals.reviewed,
+      excludedAfterReview: live.peru.totals.excludedAfterReview,
+      relevantPostings: live.peru.totals.relevantPostings,
+      roles: finalJobs.length,
+      companies: liveCompanies.size,
+      groupedPostings: 0,
+      uniqueTags: liveUniqueTags.length,
+      tagAssignments: liveTagAssignments
+    };
+    payload.meta.queries = live.peru.queries.map((q) => ({ ...q, results: q.count }));
+  }
+
+  if (live.latam && Array.isArray(live.latam.jobs)) {
+    finalLatamJobs = live.latam.jobs.map((j) => hydrateLiveJob(j, 'latam', latamSource.postings));
+    const liveLatamCompanies = new Set(finalLatamJobs.map((j) => j.company));
+    payload.meta.latam = {
+      ...payload.meta.latam,
+      snapshot: {
+        fetchedAt: live.fetchedAt,
+        localFull: `${liveLocalDate} · ${liveLocal.time} PET`,
+        localShort: liveLocalShort
+      },
+      funnel: {
+        results: live.latam.totals.rows,
+        unique: live.latam.totals.uniqueIds,
+        reviewed: live.latam.totals.reviewed,
+        relevantPostings: live.latam.totals.relevantPostings,
+        roles: finalLatamJobs.length,
+        companies: liveLatamCompanies.size,
+        groupedPostings: 0,
+        explicit: finalLatamJobs.filter((j) => j.latam && j.latam.level === 'explicit').length,
+        anywhere: finalLatamJobs.filter((j) => j.latam && j.latam.level === 'anywhere').length,
+        salaryPublished: finalLatamJobs.filter((j) => j.salaryPublished).length
+      },
+      queries: live.latam.queries
+    };
+  }
+
+  payload.meta.live = {
+    fetchedAt: live.fetchedAt,
+    scope: live.scope,
+    windowDays: live.windowDays,
+    fromDate: live.fromDate,
+    toDate: live.toDate,
+    limitPerQuery: live.limitPerQuery,
+    fromLabel: formatDate(live.fromDate),
+    toLabel: formatDate(live.toDate),
+    peruAutoAdded: live.peru ? live.peru.totals.autoAdded : 0,
+    latamAutoAdded: live.latam ? live.latam.totals.autoAdded : 0
+  };
+  payload.jobs = [...finalJobs, ...finalLatamJobs];
+}
+
 // ---------- exportes ----------
-const sortedRecent = [...jobs, ...latamJobs].sort((a, b) => b.postedDate.localeCompare(a.postedDate) || a.hoursAgo - b.hoursAgo);
+const sortedRecent = [...finalJobs, ...finalLatamJobs].sort((a, b) => b.postedDate.localeCompare(a.postedDate) || a.hoursAgo - b.hoursAgo);
 const CSV_COLUMNS = [
   'alcance', 'puesto', 'empresa', 'ubicacion', 'modalidad', 'categoria', 'sueldo', 'stack',
   'publicado', 'publicado_relativo', 'enlace', 'id', 'experiencia', 'contrato',
@@ -335,7 +460,9 @@ for (const [token, value] of Object.entries(replacements)) {
 write('index.html', html);
 
 const kb = (n) => Math.round(n / 1024) + ' KB';
-console.log(`Radar de guardia construido: ${jobs.length} vacantes, ${companies.size} empresas, ${uniqueTags.length} etiquetas.`);
+const finalCompanyCount = new Set(finalJobs.map((j) => j.company)).size;
+const finalTagCount = new Set(finalJobs.flatMap((j) => j.stack)).size;
+console.log(`Radar de guardia construido: ${finalJobs.length} vacantes Perú + ${finalLatamJobs.length} LATAM (${finalCompanyCount} empresas Perú, ${finalTagCount} etiquetas Perú).${payload.meta.live ? ' [LIVE]' : ''}`);
 console.log(`  index.html  ${kb(Buffer.byteLength(html))}`);
 console.log(`  data.json   ${kb(Buffer.byteLength(JSON.stringify(payload, null, 2)))}`);
 console.log(`  CSV         ${kb(Buffer.byteLength(csv))} · ${sortedRecent.length} filas`);

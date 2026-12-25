@@ -150,6 +150,7 @@
             '<h2 id="aside-title">Descargar el corte</h2>' +
             '<p>Los mismos datos de esta página en archivos estáticos.</p>' +
             '<div class="aside-downloads">' +
+              '<button type="button" class="btn btn-secondary btn-full" data-action="open-refresh">' + icon('refresh') + 'Actualizar ofertas (14 días)</button>' +
               '<a class="btn btn-primary btn-full" href="radar-sre-devops-peru.csv" download>' + icon('download') + 'Descargar CSV</a>' +
               '<a class="btn btn-secondary btn-full" href="data.json" download>' + icon('file') + 'Descargar data.json</a>' +
             '</div>' +
@@ -158,13 +159,13 @@
               '<div class="fact"><dt>UTC</dt><dd>' + esc(meta.snapshot.utcFull) + '</dd></div>' +
               '<div class="fact"><dt>Fuente</dt><dd>LinkedIn Perú y búsquedas LATAM</dd></div>' +
               '<div class="fact"><dt>Corte LATAM</dt><dd>' + esc(meta.latam.snapshot.localFull) + '</dd></div>' +
-              '<div class="fact"><dt>Ventana</dt><dd>Últimos 7 días (<code class="code-id">r604800</code>)</dd></div>' +
+              '<div class="fact"><dt>Ventana</dt><dd>' + (meta.live ? 'Del ' + esc(meta.live.fromLabel) + ' al ' + esc(meta.live.toLabel) + ' (' + esc(meta.live.windowDays) + ' días)' : 'Últimos ' + esc(meta.windowDays || 7) + ' días (<code class="code-id">' + esc(meta.datePosted || 'r604800') + '</code>)') + '</dd></div>' +
               '<div class="fact"><dt>Recolector</dt><dd><code class="code-id">' + esc(meta.actor) + '</code></dd></div>' +
               '<div class="fact"><dt>Muestra</dt><dd>' + f.results + ' filas · ' + f.unique + ' avisos únicos</dd></div>' +
               '<div class="fact"><dt>Fichas</dt><dd>' + f.roles + ' de Perú · ' + meta.latam.funnel.roles + ' del extranjero</dd></div>' +
               '<div class="fact"><dt>Archivo CSV</dt><dd>' + (f.roles + meta.latam.funnel.roles) + ' filas · 19 columnas</dd></div>' +
             '</dl>' +
-            '<p class="aside-note">Instantánea del ' + esc(meta.snapshot.localDateLabel) + '. No se actualiza automáticamente.</p>' +
+            '<p class="aside-note">' + (meta.live ? 'Actualización automática del ' + esc(meta.snapshot.localDateLabel) + ' vía GitHub Actions.' : 'Instantánea del ' + esc(meta.snapshot.localDateLabel) + '. Puedes actualizarla con el botón superior.') + '</p>' +
           '</aside>' +
         '</div>' +
       '</section>';

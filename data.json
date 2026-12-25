@@ -1,10 +1,11 @@
 {
   "meta": {
     "product": "Radar de guardia",
-    "generatedAt": "2026-12-23T15:14:02.585Z",
+    "generatedAt": "2026-12-25T03:24:31.551Z",
     "actor": "valig/linkedin-jobs-scraper",
     "source": "LinkedIn Perú",
     "datePosted": "r604800",
+    "windowDays": 7,
     "snapshot": {
       "fetchedAt": "2026-12-23T03:16:07.657Z",
       "localDateLabel": "22 dic 2026",

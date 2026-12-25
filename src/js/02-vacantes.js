@@ -120,6 +120,7 @@
             '<p class="page-sub" id="page-sub"></p>' +
           '</div>' +
           '<div class="page-actions">' +
+            '<button type="button" class="btn btn-secondary btn-refresh" id="open-refresh" data-action="open-refresh" title="Recuperar ofertas recientes desde Apify vía GitHub Actions">' + icon('refresh') + '<span class="btn-label-wide">Actualizar ofertas</span><span class="btn-label-short">Actualizar</span></button>' +
             '<button type="button" class="btn btn-primary btn-export" id="export-csv" title="Exportar las vacantes que cumplen los filtros actuales">' + icon('download') + '<span class="btn-label-wide">Exportar CSV</span><span class="btn-label-short">CSV</span></button>' +
             '<a class="btn btn-secondary btn-icon-mobile" href="#/metodologia" aria-label="Ver metodología del corte" title="Metodología">' + icon('info') + '<span class="btn-label">Metodología</span></a>' +
           '</div>' +
@@ -200,8 +201,11 @@
     }
     const subEl = document.getElementById('page-sub');
     if (subEl) {
+      const windowLabel = meta.live
+        ? 'del ' + meta.live.fromLabel + ' al ' + meta.live.toLabel + ' (' + meta.live.windowDays + ' días)'
+        : 'durante los últimos ' + (meta.windowDays || 7) + ' días';
       subEl.textContent = state.scope === 'peru'
-        ? total + ' vacantes de SRE, DevOps y operaciones cloud publicadas en LinkedIn Perú durante los últimos 7 días. Puesto, empresa, sueldo, stack y enlace directo en cada ficha.'
+        ? total + ' vacantes de SRE, DevOps y operaciones cloud publicadas en LinkedIn Perú ' + windowLabel + '. Puesto, empresa, sueldo, stack y enlace directo en cada ficha.'
         : state.scope === 'latam'
           ? latamJobs.length + ' vacantes de empresas del extranjero cuyo texto admite trabajo remoto desde Latinoamérica. Revisa la elegibilidad en cada detalle: algunas piden autorización de trabajo en el país del aviso.'
           : allJobs.length + ' vacantes de SRE, DevOps y operaciones cloud: ' + total + ' publicadas en LinkedIn Perú y ' + latamJobs.length + ' del extranjero que admiten trabajo remoto desde Latinoamérica. Puesto, empresa, sueldo, stack y enlace directo en cada ficha.';
