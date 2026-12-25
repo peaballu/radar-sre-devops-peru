@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T03:33:57.108Z",
+  "fetchedAt": "2026-12-25T03:43:26.400Z",
   "actor": "valig/linkedin-jobs-scraper",
   "scope": "ambos",
   "windowDays": 14,
@@ -14,24 +14,24 @@
         "location": "Peru",
         "window": "14 días",
         "count": 50,
-        "runId": "XzBWNuuXyrnDxzQ7L",
-        "datasetId": "qxU5I8Rh8IkRkr13u"
-      },
-      {
-        "q": "Site Reliability Engineer",
-        "location": "Peru",
-        "window": "14 días",
-        "count": 50,
-        "runId": "JuEsgu0MjuLXDvy3O",
-        "datasetId": "HhFupgJAYMBrJqQJf"
+        "runId": "iMa3bgRRris3afttn",
+        "datasetId": "edpqzswZPjjwMqYmg"
       },
       {
         "q": "SRE",
         "location": "Peru",
         "window": "14 días",
         "count": 50,
-        "runId": "wqz7Hvap9OuatXy4R",
-        "datasetId": "xyNSZ2e2h6HbDGC79"
+        "runId": "0FOI7JZcjGpdkMpUf",
+        "datasetId": "wFm27x8ap4JlZeAPi"
+      },
+      {
+        "q": "Site Reliability Engineer",
+        "location": "Peru",
+        "window": "14 días",
+        "count": 50,
+        "runId": "Qz63meLdYbh3BkPJe",
+        "datasetId": "V65i7qPXhZqR02QNn"
       }
     ],
     "totals": {
@@ -1494,6 +1494,54 @@
         "autoCurated": true
       },
       {
+        "id": "4467799424",
+        "scope": "peru",
+        "title": "DevOps Engineer (Data Services & Linux) - Remote - Latin America",
+        "sourceTitle": "DevOps Engineer (Data Services & Linux) - Remote - Latin America",
+        "company": "FullStack",
+        "location": "Cusco, Cusco, Perú",
+        "sourceLocation": "Cusco, Cusco, Peru",
+        "category": "DevOps",
+        "modality": "Remoto",
+        "modalityDetail": "Remoto declarado en el título o en la descripción del aviso.",
+        "experience": "3+ años",
+        "contract": "Tiempo completo",
+        "contractDetail": "",
+        "summary": "About FullStackFullStack is your AI-native engineering partner, built to turn AI capability into certainty.",
+        "requirements": [
+          "Offering life-changing career opportunities to talented software professionals across the Americas.",
+          "Building highly-skilled software development teams for hundreds of the world’s greatest companies.",
+          "Having delivered hundreds of successful custom software solutions, which have positively impacted the lives and careers of millions of users.",
+          "Our 4.1-star rating on GlassDoor.",
+          "Our client Net Promoter Score of 68, twice the industry average."
+        ],
+        "stack": [
+          "Docker",
+          "Linux",
+          "Terraform",
+          "CloudFormation",
+          "Ansible",
+          "Puppet",
+          "Chef",
+          "IaC",
+          "CI/CD",
+          "GitLab CI",
+          "Git",
+          "Artifactory",
+          "Dynatrace",
+          "Splunk"
+        ],
+        "salary": "No especificado",
+        "salaryPublished": false,
+        "salaryNote": "Sin monto publicado en el campo de sueldo ni en el texto del aviso.",
+        "rawSalary": "",
+        "url": "https://pe.linkedin.com/jobs/view/devops-engineer-data-services-linux-remote-latin-america-at-fullstack-4467799424",
+        "postedDate": "2026-12-10",
+        "postedTimeAgo": "2 weeks ago",
+        "alternates": [],
+        "autoCurated": true
+      },
+      {
         "id": "4467911332",
         "scope": "peru",
         "title": "DevOps Engineer (Data Services & Linux) - Remote - Latin America",
@@ -1538,6 +1586,50 @@
         "url": "https://pe.linkedin.com/jobs/view/devops-engineer-data-services-linux-remote-latin-america-at-fullstack-4467911332",
         "postedDate": "2026-12-10",
         "postedTimeAgo": "2 weeks ago",
+        "alternates": [],
+        "autoCurated": true
+      },
+      {
+        "id": "4502740303",
+        "scope": "peru",
+        "title": "Ingeniero DevOps Semi Senior (Azure)",
+        "sourceTitle": "Ingeniero DevOps Semi Senior (Azure)",
+        "company": "METRICA Perú",
+        "location": "Miraflores, Perú",
+        "sourceLocation": "Miraflores, Peru",
+        "category": "DevOps",
+        "modality": "No especificado",
+        "modalityDetail": "La descripción menciona trabajo presencial; revisa el aviso original.",
+        "experience": "25+ años",
+        "contract": "Tiempo completo",
+        "contractDetail": "",
+        "summary": "🚀 ¡Sé parte de METRICA!METRICA es una multinacional tecnológica con más de 25 años de experiencia, especializada en consultoría, outsourcing y desarrollo de soluciones que impulsan la transformación digital de organizaciones a nivel global.",
+        "requirements": [
+          "Técnico egresado o profesional de Ingeniería de Sistemas, Ingeniería Informática o carreras afines.",
+          "Experiencia mínima de 4 años en posiciones DevOps o similares y 5 años en el sector TI.",
+          "Experiencia avanzada diseñando, implementando y manteniendo pipelines CI/CD con Jenkins, GitHub Actions o herramientas equivalentes .",
+          "Dominio de scripting con Bash y/o Groovy para automatización de tareas operativas y despliegues.",
+          "Experiencia intermedia en control de versiones con GitHub y Bitbucket ."
+        ],
+        "stack": [
+          "Azure",
+          "Kubernetes",
+          "Docker",
+          "Terraform",
+          "Ansible",
+          "CI/CD",
+          "GitHub Actions",
+          "Jenkins",
+          "GitHub",
+          "Bash"
+        ],
+        "salary": "No especificado",
+        "salaryPublished": false,
+        "salaryNote": "Sin monto publicado en el campo de sueldo ni en el texto del aviso.",
+        "rawSalary": "",
+        "url": "https://pe.linkedin.com/jobs/view/ingeniero-devops-semi-senior-azure-at-metrica-per%C3%BA-4502740303",
+        "postedDate": "2026-12-15",
+        "postedTimeAgo": "1 week ago",
         "alternates": [],
         "autoCurated": true
       },
@@ -1623,98 +1715,6 @@
         "sourceLocation": "San Isidro, Peru",
         "rawSalary": "",
         "autoCurated": false
-      },
-      {
-        "id": "4502740303",
-        "scope": "peru",
-        "title": "Ingeniero DevOps Semi Senior (Azure)",
-        "sourceTitle": "Ingeniero DevOps Semi Senior (Azure)",
-        "company": "METRICA Perú",
-        "location": "Miraflores, Perú",
-        "sourceLocation": "Miraflores, Peru",
-        "category": "DevOps",
-        "modality": "No especificado",
-        "modalityDetail": "La descripción menciona trabajo presencial; revisa el aviso original.",
-        "experience": "25+ años",
-        "contract": "Tiempo completo",
-        "contractDetail": "",
-        "summary": "🚀 ¡Sé parte de METRICA!METRICA es una multinacional tecnológica con más de 25 años de experiencia, especializada en consultoría, outsourcing y desarrollo de soluciones que impulsan la transformación digital de organizaciones a nivel global.",
-        "requirements": [
-          "Técnico egresado o profesional de Ingeniería de Sistemas, Ingeniería Informática o carreras afines.",
-          "Experiencia mínima de 4 años en posiciones DevOps o similares y 5 años en el sector TI.",
-          "Experiencia avanzada diseñando, implementando y manteniendo pipelines CI/CD con Jenkins, GitHub Actions o herramientas equivalentes .",
-          "Dominio de scripting con Bash y/o Groovy para automatización de tareas operativas y despliegues.",
-          "Experiencia intermedia en control de versiones con GitHub y Bitbucket ."
-        ],
-        "stack": [
-          "Azure",
-          "Kubernetes",
-          "Docker",
-          "Terraform",
-          "Ansible",
-          "CI/CD",
-          "GitHub Actions",
-          "Jenkins",
-          "GitHub",
-          "Bash"
-        ],
-        "salary": "No especificado",
-        "salaryPublished": false,
-        "salaryNote": "Sin monto publicado en el campo de sueldo ni en el texto del aviso.",
-        "rawSalary": "",
-        "url": "https://pe.linkedin.com/jobs/view/ingeniero-devops-semi-senior-azure-at-metrica-per%C3%BA-4502740303",
-        "postedDate": "2026-12-15",
-        "postedTimeAgo": "1 week ago",
-        "alternates": [],
-        "autoCurated": true
-      },
-      {
-        "id": "4467799424",
-        "scope": "peru",
-        "title": "DevOps Engineer (Data Services & Linux) - Remote - Latin America",
-        "sourceTitle": "DevOps Engineer (Data Services & Linux) - Remote - Latin America",
-        "company": "FullStack",
-        "location": "Cusco, Cusco, Perú",
-        "sourceLocation": "Cusco, Cusco, Peru",
-        "category": "DevOps",
-        "modality": "Remoto",
-        "modalityDetail": "Remoto declarado en el título o en la descripción del aviso.",
-        "experience": "3+ años",
-        "contract": "Tiempo completo",
-        "contractDetail": "",
-        "summary": "About FullStackFullStack is your AI-native engineering partner, built to turn AI capability into certainty.",
-        "requirements": [
-          "Offering life-changing career opportunities to talented software professionals across the Americas.",
-          "Building highly-skilled software development teams for hundreds of the world’s greatest companies.",
-          "Having delivered hundreds of successful custom software solutions, which have positively impacted the lives and careers of millions of users.",
-          "Our 4.1-star rating on GlassDoor.",
-          "Our client Net Promoter Score of 68, twice the industry average."
-        ],
-        "stack": [
-          "Docker",
-          "Linux",
-          "Terraform",
-          "CloudFormation",
-          "Ansible",
-          "Puppet",
-          "Chef",
-          "IaC",
-          "CI/CD",
-          "GitLab CI",
-          "Git",
-          "Artifactory",
-          "Dynatrace",
-          "Splunk"
-        ],
-        "salary": "No especificado",
-        "salaryPublished": false,
-        "salaryNote": "Sin monto publicado en el campo de sueldo ni en el texto del aviso.",
-        "rawSalary": "",
-        "url": "https://pe.linkedin.com/jobs/view/devops-engineer-data-services-linux-remote-latin-america-at-fullstack-4467799424",
-        "postedDate": "2026-12-10",
-        "postedTimeAgo": "2 weeks ago",
-        "alternates": [],
-        "autoCurated": true
       }
     ]
   },
@@ -1725,48 +1725,48 @@
         "location": "Latin America",
         "window": "14 días",
         "count": 50,
-        "runId": "aea1QRqNFM6yJTtnF",
-        "datasetId": "MVkMY0YcMmLqmBeRj"
-      },
-      {
-        "q": "Site Reliability Engineer",
-        "location": "Latin America",
-        "window": "14 días",
-        "count": 50,
-        "runId": "XwCeysaZ2MWLnOvUE",
-        "datasetId": "ANbIAKHMxny3ikHe6"
+        "runId": "TQWrsCYb9y1l9Croq",
+        "datasetId": "fWNoy98DoEjKDmnK3"
       },
       {
         "q": "SRE",
         "location": "Latin America",
         "window": "14 días",
         "count": 50,
-        "runId": "2gv4ZusUnRav9O0bh",
-        "datasetId": "a8khGOJHy2AeXlX81"
+        "runId": "oUP0xapsY9n9eYBMS",
+        "datasetId": "65NrrbvPJO1mvwpRa"
+      },
+      {
+        "q": "Site Reliability Engineer",
+        "location": "Latin America",
+        "window": "14 días",
+        "count": 50,
+        "runId": "SxUQuVlHIbjEI8rdJ",
+        "datasetId": "KrWxOgeTMbuGbZi5A"
       },
       {
         "q": "DevOps Engineer LATAM remote",
         "location": "Worldwide",
         "window": "14 días",
         "count": 50,
-        "runId": "w8TfneYfVPRe3ZLEl",
-        "datasetId": "ieGDdna3QJtVjuNbr"
-      },
-      {
-        "q": "Platform Engineer Latin America",
-        "location": "Worldwide",
-        "window": "14 días",
-        "count": 50,
-        "runId": "5OHYYaGcDHCkXJZYu",
-        "datasetId": "eGg2gWBvX0YT6wRr5"
+        "runId": "VWsFZsQFVElWnctmn",
+        "datasetId": "jy5bBgTreLGFuX8Fx"
       },
       {
         "q": "Site Reliability Engineer LATAM remote",
         "location": "Worldwide",
         "window": "14 días",
         "count": 50,
-        "runId": "stUCwTfdY48QiAQUn",
-        "datasetId": "gTsr3f2JkOVuPIGLF"
+        "runId": "1sVe7mZBPWErJhkIk",
+        "datasetId": "7vMEd3XgGoITMyYGx"
+      },
+      {
+        "q": "Platform Engineer Latin America",
+        "location": "Worldwide",
+        "window": "14 días",
+        "count": 50,
+        "runId": "puXOOZ8rGgkUPtDAp",
+        "datasetId": "5QK6oRXl0Fq7mRSa4"
       }
     ],
     "totals": {
@@ -1943,58 +1943,6 @@
         }
       },
       {
-        "id": "4417420829",
-        "scope": "latam",
-        "title": "Grupo QuintoAndar | Senior Site Reliability Engineer",
-        "sourceTitle": "Grupo QuintoAndar | Senior Site Reliability Engineer",
-        "company": "QuintoAndar",
-        "location": "São Paulo, São Paulo, Brasil",
-        "sourceLocation": "São Paulo, São Paulo, Brazil",
-        "category": "SRE",
-        "modality": "Remoto",
-        "modalityDetail": "Remoto declarado en el aviso (clasificado automáticamente).",
-        "experience": "No especificado",
-        "contract": "Tiempo completo",
-        "contractDetail": "",
-        "summary": "About Grupo QuintoAndarWe are Grupo QuintoAndar, the largest real estate ecosystem in Latin America.",
-        "requirements": [
-          "Built Kubernetes operators in Go to automate infrastructure management.",
-          "Designed a solution that lets all our microservices and users connect to databases with temporary credentials.",
-          "Moved our continuous delivery platform to GitOps without disrupting developers, at more than 300 production deployments a day.",
-          "Segmented our AWS accounts and isolated products into their own accounts and VPCs.",
-          "Built data pipelines to analyze incident metrics."
-        ],
-        "stack": [
-          "AWS",
-          "Cloud",
-          "Kubernetes",
-          "Terraform",
-          "Pulumi",
-          "IaC",
-          "CI/CD",
-          "Argo CD",
-          "Prometheus",
-          "Grafana",
-          "OpenTelemetry",
-          "SLO/SLI",
-          "Python",
-          "PostgreSQL"
-        ],
-        "salary": "No especificado",
-        "salaryPublished": false,
-        "salaryNote": "Sin monto publicado en el campo de sueldo ni en el texto del aviso.",
-        "rawSalary": "",
-        "url": "https://br.linkedin.com/jobs/view/grupo-quintoandar-senior-site-reliability-engineer-at-quintoandar-4417420829",
-        "postedDate": "2026-12-23",
-        "postedTimeAgo": "21 hours ago",
-        "alternates": [],
-        "autoCurated": true,
-        "latam": {
-          "level": "explicit",
-          "evidence": "About Grupo QuintoAndarWe are Grupo QuintoAndar, the largest real estate ecosystem in Latin America."
-        }
-      },
-      {
         "id": "4503054924",
         "scope": "latam",
         "title": "Site Reliability Engineer – LatAm",
@@ -2047,6 +1995,100 @@
         "autoCurated": false
       },
       {
+        "id": "4358371813",
+        "scope": "latam",
+        "title": "Weekend Site Reliability Engineer – LatAm",
+        "company": "Sporty Group",
+        "location": "Remoto · Latinoamérica",
+        "category": "SRE",
+        "modality": "Remoto",
+        "modalityDetail": "Empresa «remote first»; cubre sábado, domingo y lunes.",
+        "experience": "3+ años",
+        "contract": "Tiempo completo",
+        "contractDetail": "LinkedIn lo clasifica como «Internship», pero el texto pide 3+ años y guardia de fin de semana.",
+        "summary": "Cubre sábado, domingo y lunes como SRE del equipo de plataforma: guardia de fin de semana, estabilidad de Kubernetes con GitOps, observabilidad, SLIs y SLOs, y preparación del despliegue a nuevos países.",
+        "requirements": [
+          "3+ años en DevOps o ingeniería de plataforma; debe residir en Europa, Asia o Latinoamérica.",
+          "AWS y Kubernetes (EKS), con GitOps y herramientas como Argo CD.",
+          "Guardia de fin de semana, respuesta a incidentes, análisis de causa raíz y postmortems.",
+          "Definir y mantener SLIs y SLOs; alertas que eviten el ruido y la fatiga.",
+          "Inglés con buena comunicación."
+        ],
+        "stack": [
+          "AWS",
+          "EKS",
+          "Kubernetes",
+          "Argo CD",
+          "Grafana",
+          "SLO/SLI"
+        ],
+        "salaryNote": "Sin monto. Menciona «a competitive salary» más bonos trimestrales por desempeño.",
+        "latam": {
+          "level": "explicit",
+          "evidence": "Ubicación «Latin America» y requisito «Must be based in Europe or Asia or LatAM».",
+          "caveat": "Acepta residentes de Europa, Asia o Latinoamérica. Publicado el 10 dic, fuera de la ventana de 7 días."
+        },
+        "sourceTitle": "Weekend Site Reliability Engineer",
+        "url": "https://www.linkedin.com/jobs/view/weekend-site-reliability-engineer-at-sporty-group-4358371813",
+        "postedDate": "2026-12-10",
+        "postedTimeAgo": "2 weeks ago",
+        "sourceLocation": "Latin America",
+        "rawSalary": "",
+        "autoCurated": false
+      },
+      {
+        "id": "4417420829",
+        "scope": "latam",
+        "title": "Grupo QuintoAndar | Senior Site Reliability Engineer",
+        "sourceTitle": "Grupo QuintoAndar | Senior Site Reliability Engineer",
+        "company": "QuintoAndar",
+        "location": "São Paulo, São Paulo, Brasil",
+        "sourceLocation": "São Paulo, São Paulo, Brazil",
+        "category": "SRE",
+        "modality": "Remoto",
+        "modalityDetail": "Remoto declarado en el aviso (clasificado automáticamente).",
+        "experience": "No especificado",
+        "contract": "Tiempo completo",
+        "contractDetail": "",
+        "summary": "About Grupo QuintoAndarWe are Grupo QuintoAndar, the largest real estate ecosystem in Latin America.",
+        "requirements": [
+          "Built Kubernetes operators in Go to automate infrastructure management.",
+          "Designed a solution that lets all our microservices and users connect to databases with temporary credentials.",
+          "Moved our continuous delivery platform to GitOps without disrupting developers, at more than 300 production deployments a day.",
+          "Segmented our AWS accounts and isolated products into their own accounts and VPCs.",
+          "Built data pipelines to analyze incident metrics."
+        ],
+        "stack": [
+          "AWS",
+          "Cloud",
+          "Kubernetes",
+          "Terraform",
+          "Pulumi",
+          "IaC",
+          "CI/CD",
+          "Argo CD",
+          "Prometheus",
+          "Grafana",
+          "OpenTelemetry",
+          "SLO/SLI",
+          "Python",
+          "PostgreSQL"
+        ],
+        "salary": "No especificado",
+        "salaryPublished": false,
+        "salaryNote": "Sin monto publicado en el campo de sueldo ni en el texto del aviso.",
+        "rawSalary": "",
+        "url": "https://br.linkedin.com/jobs/view/grupo-quintoandar-senior-site-reliability-engineer-at-quintoandar-4417420829",
+        "postedDate": "2026-12-23",
+        "postedTimeAgo": "21 hours ago",
+        "alternates": [],
+        "autoCurated": true,
+        "latam": {
+          "level": "explicit",
+          "evidence": "About Grupo QuintoAndarWe are Grupo QuintoAndar, the largest real estate ecosystem in Latin America."
+        }
+      },
+      {
         "id": "4472372453",
         "scope": "latam",
         "title": "Snr. Site Reliability Engineer (Remote in Brazil)",
@@ -2089,48 +2131,6 @@
           "level": "anywhere",
           "evidence": "Trusted by more than 70,000 organizations worldwide, KnowBe4 is the pioneer of digital workforce security, securing both AI agents and humans."
         }
-      },
-      {
-        "id": "4358371813",
-        "scope": "latam",
-        "title": "Weekend Site Reliability Engineer – LatAm",
-        "company": "Sporty Group",
-        "location": "Remoto · Latinoamérica",
-        "category": "SRE",
-        "modality": "Remoto",
-        "modalityDetail": "Empresa «remote first»; cubre sábado, domingo y lunes.",
-        "experience": "3+ años",
-        "contract": "Tiempo completo",
-        "contractDetail": "LinkedIn lo clasifica como «Internship», pero el texto pide 3+ años y guardia de fin de semana.",
-        "summary": "Cubre sábado, domingo y lunes como SRE del equipo de plataforma: guardia de fin de semana, estabilidad de Kubernetes con GitOps, observabilidad, SLIs y SLOs, y preparación del despliegue a nuevos países.",
-        "requirements": [
-          "3+ años en DevOps o ingeniería de plataforma; debe residir en Europa, Asia o Latinoamérica.",
-          "AWS y Kubernetes (EKS), con GitOps y herramientas como Argo CD.",
-          "Guardia de fin de semana, respuesta a incidentes, análisis de causa raíz y postmortems.",
-          "Definir y mantener SLIs y SLOs; alertas que eviten el ruido y la fatiga.",
-          "Inglés con buena comunicación."
-        ],
-        "stack": [
-          "AWS",
-          "EKS",
-          "Kubernetes",
-          "Argo CD",
-          "Grafana",
-          "SLO/SLI"
-        ],
-        "salaryNote": "Sin monto. Menciona «a competitive salary» más bonos trimestrales por desempeño.",
-        "latam": {
-          "level": "explicit",
-          "evidence": "Ubicación «Latin America» y requisito «Must be based in Europe or Asia or LatAM».",
-          "caveat": "Acepta residentes de Europa, Asia o Latinoamérica. Publicado el 10 dic, fuera de la ventana de 7 días."
-        },
-        "sourceTitle": "Weekend Site Reliability Engineer",
-        "url": "https://www.linkedin.com/jobs/view/weekend-site-reliability-engineer-at-sporty-group-4358371813",
-        "postedDate": "2026-12-10",
-        "postedTimeAgo": "2 weeks ago",
-        "sourceLocation": "Latin America",
-        "rawSalary": "",
-        "autoCurated": false
       },
       {
         "id": "4468317022",
@@ -3107,6 +3107,108 @@
         }
       },
       {
+        "id": "4504497452",
+        "scope": "latam",
+        "title": "Site Reliability Engineer (AWS y EKS) – Remoto",
+        "company": "BairesDev",
+        "location": "Remoto · publicado para México",
+        "category": "SRE",
+        "modality": "Remoto",
+        "modalityDetail": "100% remoto, «from anywhere».",
+        "experience": "4+ años",
+        "contract": "Tiempo completo",
+        "contractDetail": "",
+        "summary": "Mantiene servicios cloud rápidos y estables: define objetivos de nivel de servicio, opera cargas en Amazon EKS, construye observabilidad, lidera la respuesta a incidentes con postmortems sin culpas y automatiza el trabajo repetitivo con scripting e IaC.",
+        "requirements": [
+          "4+ años de experiencia en SRE o DevOps.",
+          "Diseñar y operar infraestructura en AWS, con cargas en producción sobre Amazon EKS.",
+          "Definir SLOs, planificar capacidad y mejorar el rendimiento junto a los equipos de ingeniería.",
+          "Linux, redes, herramientas de monitoreo e infraestructura como código.",
+          "Inglés avanzado."
+        ],
+        "stack": [
+          "AWS",
+          "EKS",
+          "Kubernetes",
+          "Linux",
+          "IaC",
+          "SLO/SLI"
+        ],
+        "salaryNote": "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
+        "latam": {
+          "level": "anywhere",
+          "evidence": "«100% remote work (from anywhere)». Compensación en USD o en moneda local a elección.",
+          "caveat": ""
+        },
+        "groupNote": "BairesDev publicó este puesto dos veces (una con la referencia REF#311192). Se muestra una sola ficha y la otra queda enlazada.",
+        "alternates": [
+          {
+            "id": "4505495404",
+            "location": "Remoto · publicado para México",
+            "note": "Mismo puesto, con referencia REF#311192."
+          }
+        ],
+        "sourceTitle": "Site Reliability Engineer (AWS & EKS) - Remote Work",
+        "url": "https://mx.linkedin.com/jobs/view/site-reliability-engineer-aws-eks-remote-work-at-bairesdev-4504497452",
+        "postedDate": "2026-12-22",
+        "postedTimeAgo": "1 day ago",
+        "sourceLocation": "Torreon Metropolitan Area",
+        "rawSalary": "",
+        "autoCurated": false
+      },
+      {
+        "id": "4489553075",
+        "scope": "latam",
+        "title": "Site Reliability Engineer (SRE) - Full Remote",
+        "sourceTitle": "Site Reliability Engineer (SRE) - Full Remote",
+        "company": "PeopleX Inc. Active Connector Group",
+        "location": "Japan",
+        "sourceLocation": "Japan",
+        "category": "SRE",
+        "modality": "Remoto",
+        "modalityDetail": "Remoto declarado en el aviso (clasificado automáticamente).",
+        "experience": "3+ años",
+        "contract": "Tiempo completo",
+        "contractDetail": "",
+        "summary": "Site Reliability Engineer (SRE) – Generative AI Lab Job ID: 06517📍 Tokyo, Japan | Full Remote Work 💰 ¥6.0M–¥12.0M annuallyJoin a dedicated generative AI organization within a growing technology company in Japan, focused on building practical AI solutions, internal AI integrations, and autonomous AI agents.",
+        "requirements": [
+          "Design, build, and maintain reliable, high-availability cloud infrastructure supporting generative AI applications and PoC trials.",
+          "Automate deployment pipelines, monitoring, and testing (CI/CD) while driving DevOps practices with development teams.",
+          "Define and manage SLI/SLO/SLA metrics, conduct capacity planning, and execute performance tuning.",
+          "Lead incident response, troubleshooting, root cause analysis, and the implementation of preventive measures.",
+          "Support in-house AI implementation, customization, and system accuracy improvements."
+        ],
+        "stack": [
+          "AWS",
+          "Azure",
+          "Google Cloud",
+          "Cloud",
+          "Terraform",
+          "Ansible",
+          "IaC",
+          "CI/CD",
+          "SLO/SLI",
+          "Python",
+          "TypeScript",
+          "PostgreSQL",
+          "MySQL",
+          "Aurora RDS"
+        ],
+        "salary": "No especificado",
+        "salaryPublished": false,
+        "salaryNote": "Sin monto publicado en el campo de sueldo ni en el texto del aviso.",
+        "rawSalary": "",
+        "url": "https://jp.linkedin.com/jobs/view/site-reliability-engineer-sre-full-remote-at-peoplex-inc-active-connector-group-4489553075",
+        "postedDate": "2026-12-14",
+        "postedTimeAgo": "1 week ago",
+        "alternates": [],
+        "autoCurated": true,
+        "latam": {
+          "level": "anywhere",
+          "evidence": "You will bridge AI development and infrastructure operations, working alongside experienced engineers and academic technical advisors from leading Japanese universities to bring generative AI systems into production.What You'll DoDesign, build, and maintain re"
+        }
+      },
+      {
         "id": "4479205968",
         "scope": "latam",
         "title": "Platform Engineer (GCP) – Remoto",
@@ -3555,108 +3657,6 @@
         "latam": {
           "level": "explicit",
           "evidence": "Título/ubicación del aviso: «AWS Cloud Engineer - Remote Work | REF#294528» (Latin America)."
-        }
-      },
-      {
-        "id": "4504497452",
-        "scope": "latam",
-        "title": "Site Reliability Engineer (AWS y EKS) – Remoto",
-        "company": "BairesDev",
-        "location": "Remoto · publicado para México",
-        "category": "SRE",
-        "modality": "Remoto",
-        "modalityDetail": "100% remoto, «from anywhere».",
-        "experience": "4+ años",
-        "contract": "Tiempo completo",
-        "contractDetail": "",
-        "summary": "Mantiene servicios cloud rápidos y estables: define objetivos de nivel de servicio, opera cargas en Amazon EKS, construye observabilidad, lidera la respuesta a incidentes con postmortems sin culpas y automatiza el trabajo repetitivo con scripting e IaC.",
-        "requirements": [
-          "4+ años de experiencia en SRE o DevOps.",
-          "Diseñar y operar infraestructura en AWS, con cargas en producción sobre Amazon EKS.",
-          "Definir SLOs, planificar capacidad y mejorar el rendimiento junto a los equipos de ingeniería.",
-          "Linux, redes, herramientas de monitoreo e infraestructura como código.",
-          "Inglés avanzado."
-        ],
-        "stack": [
-          "AWS",
-          "EKS",
-          "Kubernetes",
-          "Linux",
-          "IaC",
-          "SLO/SLI"
-        ],
-        "salaryNote": "Sin monto. El aviso ofrece «excellent compensation» en USD o en moneda local, sin cifras.",
-        "latam": {
-          "level": "anywhere",
-          "evidence": "«100% remote work (from anywhere)». Compensación en USD o en moneda local a elección.",
-          "caveat": ""
-        },
-        "groupNote": "BairesDev publicó este puesto dos veces (una con la referencia REF#311192). Se muestra una sola ficha y la otra queda enlazada.",
-        "alternates": [
-          {
-            "id": "4505495404",
-            "location": "Remoto · publicado para México",
-            "note": "Mismo puesto, con referencia REF#311192."
-          }
-        ],
-        "sourceTitle": "Site Reliability Engineer (AWS & EKS) - Remote Work",
-        "url": "https://mx.linkedin.com/jobs/view/site-reliability-engineer-aws-eks-remote-work-at-bairesdev-4504497452",
-        "postedDate": "2026-12-22",
-        "postedTimeAgo": "1 day ago",
-        "sourceLocation": "Torreon Metropolitan Area",
-        "rawSalary": "",
-        "autoCurated": false
-      },
-      {
-        "id": "4489553075",
-        "scope": "latam",
-        "title": "Site Reliability Engineer (SRE) - Full Remote",
-        "sourceTitle": "Site Reliability Engineer (SRE) - Full Remote",
-        "company": "PeopleX Inc. Active Connector Group",
-        "location": "Japan",
-        "sourceLocation": "Japan",
-        "category": "SRE",
-        "modality": "Remoto",
-        "modalityDetail": "Remoto declarado en el aviso (clasificado automáticamente).",
-        "experience": "3+ años",
-        "contract": "Tiempo completo",
-        "contractDetail": "",
-        "summary": "Site Reliability Engineer (SRE) – Generative AI Lab Job ID: 06517📍 Tokyo, Japan | Full Remote Work 💰 ¥6.0M–¥12.0M annuallyJoin a dedicated generative AI organization within a growing technology company in Japan, focused on building practical AI solutions, internal AI integrations, and autonomous AI agents.",
-        "requirements": [
-          "Design, build, and maintain reliable, high-availability cloud infrastructure supporting generative AI applications and PoC trials.",
-          "Automate deployment pipelines, monitoring, and testing (CI/CD) while driving DevOps practices with development teams.",
-          "Define and manage SLI/SLO/SLA metrics, conduct capacity planning, and execute performance tuning.",
-          "Lead incident response, troubleshooting, root cause analysis, and the implementation of preventive measures.",
-          "Support in-house AI implementation, customization, and system accuracy improvements."
-        ],
-        "stack": [
-          "AWS",
-          "Azure",
-          "Google Cloud",
-          "Cloud",
-          "Terraform",
-          "Ansible",
-          "IaC",
-          "CI/CD",
-          "SLO/SLI",
-          "Python",
-          "TypeScript",
-          "PostgreSQL",
-          "MySQL",
-          "Aurora RDS"
-        ],
-        "salary": "No especificado",
-        "salaryPublished": false,
-        "salaryNote": "Sin monto publicado en el campo de sueldo ni en el texto del aviso.",
-        "rawSalary": "",
-        "url": "https://jp.linkedin.com/jobs/view/site-reliability-engineer-sre-full-remote-at-peoplex-inc-active-connector-group-4489553075",
-        "postedDate": "2026-12-14",
-        "postedTimeAgo": "1 week ago",
-        "alternates": [],
-        "autoCurated": true,
-        "latam": {
-          "level": "anywhere",
-          "evidence": "You will bridge AI development and infrastructure operations, working alongside experienced engineers and academic technical advisors from leading Japanese universities to bring generative AI systems into production.What You'll DoDesign, build, and maintain re"
         }
       }
     ]
